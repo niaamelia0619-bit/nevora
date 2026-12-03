@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Bantuan & FAQ — Nevora</title>
+  <meta name="description" content="Pertanyaan umum seputar pemesanan tas, metode pembayaran QRIS, estimasi pengiriman kurir, garansi penukaran, dan panduan perawatan di Nevora.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%22%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>👜</text></svg>">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#FAF7F2',
+              creamSoft: '#FFFDFB',
+              warmBeige: '#F3EDE4',
+              sand: '#E6DCCF',
+              terracotta: '#C86D51',
+              terracottaDark: '#AC573D',
+              terracottaLight: '#F5E6E1',
+              charcoal: '#242220',
+              charcoalMuted: '#5C5651',
+              charcoalLight: '#8C857E',
+              gold: '#C5A880'
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(74, 58, 48, 0.08)',
+            'card': '0 15px 35px -10px rgba(74, 58, 48, 0.12)',
+            'elevated': '0 25px 50px -12px rgba(74, 58, 48, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-terracottaLight selection:text-brand-terracottaDark">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-charcoal text-brand-creamSoft text-xs tracking-wider uppercase py-2 px-4 text-center font-medium border-b border-brand-charcoal/20">
+    <div class="container mx-auto flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-brand-terracotta animate-pulse"></span>
+      <span>Pusat Bantuan Resmi Nevora — Layanan Fast Response WhatsApp 08.00 - 21.00 WIB</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-sand/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Title & Tagline / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.png" alt="Nevora" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');">
+          <div id="logoTextFallback" class="flex flex-col">
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal group-hover:text-brand-terracotta transition-colors">
+              Nevora
+            </span>
+            <span class="text-[10px] sm:text-xs font-medium tracking-[0.25em] text-brand-charcoalLight uppercase">
+              Bags for Your Journey
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Clean & Minimalist) -->
+        <nav class="hidden md:flex items-center space-x-8 lg:space-x-10">
+          <a href="index.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Beranda</a>
+          <a href="koleksi.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Katalog Koleksi</a>
+          <a href="blog.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Jurnal & Inspirasi</a>
+          <a href="kontak.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Header Actions: Cart & Mobile Trigger -->
+        <div class="flex items-center space-x-3">
+          <!-- Cart Button -->
+          <button onclick="window.nevoraCart && window.nevoraCart.openDrawer()" class="relative p-2.5 rounded-full bg-brand-warmBeige text-brand-charcoal hover:text-brand-terracotta hover:bg-brand-sand/50 transition-colors" aria-label="Buka Keranjang">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="cart-badge-count absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-terracotta text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+          </button>
+
+          <!-- Mobile Menu Trigger -->
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="p-2 rounded-lg text-brand-charcoal hover:bg-brand-warmBeige transition-colors md:hidden">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-brand-charcoal/50 backdrop-blur-sm hidden md:hidden transition-opacity">
+      <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-brand-cream p-6 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-6 border-b border-brand-sand">
+            <span class="font-serif text-xl font-bold text-brand-charcoal">Nevora</span>
+            <button id="closeMobileMenuBtn" aria-label="Tutup Menu" class="p-2 text-brand-charcoal hover:text-brand-terracotta">
+              <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+          </div>
+          <div class="mt-8 flex flex-col space-y-5">
+            <a href="index.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Beranda</a>
+            <a href="koleksi.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Katalog Koleksi</a>
+            <a href="blog.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Jurnal & Inspirasi</a>
+            <a href="kontak.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Kontak</a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-brand-sand space-y-3">
+          <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20ingin%20tanya%20seputar%20koleksi%20tas." 
+             target="_blank" 
+             class="flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Pesan via WhatsApp</span>
+          </a>
+          <p class="text-[11px] text-center text-brand-charcoalLight">
+            Nevora · Bags for Your Journey · 085641565175
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- BREADCRUMB -->
+      <nav class="flex items-center gap-2 text-xs text-brand-charcoalLight">
+        <a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a>
+        <span>/</span>
+        <span class="text-brand-charcoal font-semibold">Pusat Bantuan & FAQ</span>
+      </nav>
+
+      <!-- HERO SECTION -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] bg-brand-terracottaLight text-brand-terracotta">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+          Pusat Bantuan & Layanan
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brand-charcoal leading-tight">
+          Frequently Asked Questions
+        </h1>
+        <p class="text-brand-charcoalMuted text-sm sm:text-base leading-relaxed">
+          Temukan jawaban instan seputar koleksi tas, cara pemesanan, pembayaran QRIS, estimasi pengiriman, hingga garansi penukaran produk.
+        </p>
+
+        <!-- LIVE SEARCH BAR -->
+        <div class="pt-4 max-w-xl mx-auto">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-5 h-5 absolute left-4 text-brand-charcoalLight pointer-events-none"></i>
+            <input 
+              type="text" 
+              id="faqSearchInput" 
+              placeholder="Cari pertanyaan... (misal: QRIS, retur, bahan, resi, warna)" 
+              class="w-full pl-12 pr-10 py-3.5 rounded-full border border-brand-sand bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta focus:border-brand-terracotta shadow-sm transition-all"
+            >
+            <button id="clearSearchBtn" onclick="clearSearch()" class="absolute right-4 text-brand-charcoalLight hover:text-brand-charcoal hidden" title="Hapus pencarian">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="searchResultStats" class="mt-2 text-xs text-brand-charcoalLight hidden">
+            Menampilkan <span id="matchCount" class="font-bold text-brand-charcoal">0</span> pertanyaan yang cocok
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY FILTER TABS -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-2 pb-4 border-b border-brand-sand/60">
+        <button onclick="filterCategory('all')" id="tab-all" class="category-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white transition-all shadow-sm">
+          Semua (14)
+        </button>
+        <button onclick="filterCategory('pemesanan')" id="tab-pemesanan" class="category-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Pemesanan (3)
+        </button>
+        <button onclick="filterCategory('pembayaran')" id="tab-pembayaran" class="category-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Pembayaran QRIS (3)
+        </button>
+        <button onclick="filterCategory('pengiriman')" id="tab-pengiriman" class="category-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Pengiriman & Resi (4)
+        </button>
+        <button onclick="filterCategory('garansi')" id="tab-garansi" class="category-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Garansi & Retur (2)
+        </button>
+        <button onclick="filterCategory('material')" id="tab-material" class="category-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Material & Perawatan (2)
+        </button>
+      </div>
+
+      <!-- ACCORDION CONTAINER -->
+      <div id="faqAccordionContainer" class="space-y-4">
+        
+        <!-- SECTION: PEMESANAN & PRODUK -->
+        <!-- Item 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pemesanan" data-keywords="produk tas koleksi luna terra atlas vanya model jenis">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">1</span>
+              <span>Apa saja produk tas yang tersedia di Nevora?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pemesanan</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-3">
+            <p>
+              Nevora menghadirkan koleksi tas kurasi eksklusif yang dirancang khusus untuk memenuhi dinamika wanita aktif modern:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-brand-charcoal">
+              <li><strong>Nevora Luna Sling Bag</strong> (Rp 175.000) — Tas selempang praktis bergaya kasual chic dengan gold chain strap & vegan leather premium.</li>
+              <li><strong>Nevora Terra Totebag</strong> (Rp 195.000) — Totebag lapang berkapasitas laptop 14 inch dengan kombinasi kanvas tebal & gagang kulit kokoh.</li>
+              <li><strong>Nevora Atlas Backpack</strong> (Rp 285.000) — Ransel fungsional tahan air (*water-repellent*) dengan kompartemen laptop terlindung busa lembut.</li>
+              <li><strong>Nevora Vanya Shoulder Bag</strong> (Rp 210.000) — Tas pundak berstruktur anggun dengan siluet ramping untuk rapat kerja maupun acara semi-formal.</li>
+            </ul>
+            <p class="pt-2">
+              Anda dapat menjelajahi varian warna dan detail spesifikasi lengkapnya langsung di halaman <a href="koleksi.html" class="text-brand-terracotta font-semibold hover:underline">Katalog Koleksi Nevora</a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pemesanan" data-keywords="cara beli pesan order alur checkout website keranjang whatsapp">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">2</span>
+              <span>Bagaimana alur dan cara melakukan pemesanan di website ini?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pemesanan</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-3">
+            <p>Pemesanan di Nevora dirancang sangat mudah dan fleksibel dengan 2 cara:</p>
+            <ol class="list-decimal pl-5 space-y-2 text-brand-charcoal">
+              <li><strong>Melalui Keranjang Belanja & QRIS Web</strong>: Klik tombol <em>"+ Keranjang"</em> pada tas yang Anda inginkan, buka panel keranjang, lalu klik <em>"Lanjut ke Checkout"</em>. Anda dapat mengisi formulir pengiriman dan langsung membayar menggunakan kode QRIS nasional.</li>
+              <li><strong>Beli Cepat via WhatsApp</strong>: Klik tombol <em>"Beli Cepat via WA"</em> pada katalog atau halaman produk. Sistem otomatis membuka WhatsApp resmi Admin Nevora dengan template pesan berisi nama produk dan total harga siap kirim.</li>
+            </ol>
+            <p class="pt-2 text-brand-charcoalMuted text-xs">
+              Semua konfirmasi pesanan diproses secara real-time oleh tim admin kami sehingga tidak ada risiko salah input data.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pemesanan" data-keywords="custom hampers souvenir grosir pre order po seragam kantor reuni hadiah gift">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">3</span>
+              <span>Apakah bisa melayani pemesanan jumlah banyak (Hampers / Souvenir)?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pemesanan</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              <strong>Bisa sekali!</strong> Nevora melayani pemesanan untuk kebutuhan bingkisan kantor (*corporate hampers*), souvenir pernikahan (*wedding favors*), kado wisuda, maupun pesanan seragam instansi.
+            </p>
+            <p>
+              Untuk pemesanan dalam jumlah mulai dari 10 pcs ke atas, kami memberikan potongan harga khusus (*special corporate rate*), kemasan pita eksklusif, serta kartu ucapan kustom. Silakan hubungi langsung WhatsApp Admin Nia Amelia di <a href="https://wa.me/6285641565175?text=Halo%20Admin%2C%20saya%20ingin%20tanya%20pemesanan%20hampers%20tas%20jumlah%20banyak." target="_blank" class="text-brand-terracotta font-bold underline">0856-4156-5175</a> untuk konsultasi kuota dan timeline produksi.
+            </p>
+          </div>
+        </div>
+
+        <!-- SECTION: PEMBAYARAN QRIS & TRANSFER -->
+        <!-- Item 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pembayaran" data-keywords="metode bayar pembayaran qris transfer bank bca mandiri bri bni gopay ovo dana spay">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">4</span>
+              <span>Apa saja metode pembayaran yang diterima di Nevora?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pembayaran</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-3">
+            <p>Kami menerima berbagai metode pembayaran non-tunai yang praktis dan terpercaya:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-brand-charcoal">
+              <li><strong>QRIS Instant Pay</strong>: Dapat dipindai (*scan*) menggunakan seluruh aplikasi mobile banking (BCA Mobile, Livin' Mandiri, BRImo, BNI Mobile, CIMB Octo, BSI) maupun e-wallet (GoPay, OVO, ShopeePay, DANA, LinkAja).</li>
+              <li><strong>Transfer Bank Manual</strong>: Tersedia rekening BCA dan Mandiri resmi atas nama owner / brand Nevora.</li>
+            </ul>
+            <p class="text-xs text-brand-charcoalMuted">
+              Seluruh transaksi diproses tanpa biaya administrasi tambahan (0% fee).
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pembayaran" data-keywords="cara scan bayar qris barcode cara konfirmasi bukti transfer">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">5</span>
+              <span>Bagaimana cara menyelesaikan pembayaran menggunakan QRIS di website?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pembayaran</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <ol class="list-decimal pl-5 space-y-2 text-brand-charcoal">
+              <li>Pada keranjang belanja, klik <strong>"Lanjut ke Checkout"</strong> dan lengkapi detail nama, nomor WhatsApp, serta alamat penerima.</li>
+              <li>Klik <strong>"Lanjut ke Pembayaran QRIS"</strong>. Modal pop-up QRIS akan muncul di layar dengan total nominal belanja Anda.</li>
+              <li><strong>Jika Anda di laptop</strong>: Buka aplikasi m-banking / e-wallet di ponsel Anda, pilih menu Scan QR, lalu arahkan kamera ke barcode QRIS di layar.</li>
+              <li><strong>Jika Anda di smartphone</strong>: Tangkap layar (*screenshot*) kode QRIS, lalu buka m-banking dan unggah gambar barcode dari galeri ponsel Anda.</li>
+              <li>Setelah berhasil bayar, klik tombol <strong>"Konfirmasi Pembayaran via WhatsApp"</strong> untuk mengirim bukti transaksi ke admin. Pesanan Anda langsung diproses!</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pembayaran" data-keywords="aman terpercaya penipuan keamanan data transaksi garansi dana">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">6</span>
+              <span>Apakah transaksi belanja di Nevora dijamin aman?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pembayaran</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              <strong>100% Aman dan Terpercaya.</strong> Nevora adalah bisnis busana yang dipimpin langsung oleh Nia Amelia dengan identitas kontak terverifikasi, akun media sosial aktif (<a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" target="_blank" class="text-brand-terracotta font-semibold hover:underline">@niaamlya_</a>), serta nomor WhatsApp resmi tunggal (0856-4156-5175).
+            </p>
+            <p>
+              Data pelanggan Anda kami jaga kerahasiaannya dan hanya digunakan untuk keperluan pencetakan label resi paket.
+            </p>
+          </div>
+        </div>
+
+        <!-- SECTION: PENGIRIMAN & RESI -->
+        <!-- Item 7 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pengiriman" data-keywords="ekspedisi kurir j&t sicepat jne cargo pengiriman darimana lokasi asal">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">7</span>
+              <span>Ekspedisi apa yang digunakan dan dari mana pengiriman dilakukan?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pengiriman</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              Semua paket dikirim dari workshop/gudang logistik Nevora di Jawa Tengah menggunakan jasa ekspedisi terpercaya nasional:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-brand-charcoal">
+              <li><strong>J&T Express</strong> (Reguler & Jemari)</li>
+              <li><strong>SiCepat Ekspres</strong> (Reguler / BEST)</li>
+              <li><strong>JNE Express</strong> (Reguler & YES)</li>
+            </ul>
+            <p class="text-xs text-brand-charcoalMuted pt-1">
+              Jika Anda memerlukan layanan kurir instan / ekspedisi cargo untuk pesanan grosir, silakan koordinasikan dengan admin kami.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pengiriman" data-keywords="berapa lama estimasi sampai waktu durasi cepat pulau jawa luar jawa">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">8</span>
+              <span>Berapa lama estimasi waktu pengiriman sampai ke alamat saya?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pengiriman</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              Pesanan yang telah dikonfirmasi dan dibayar sebelum pukul <strong>15.00 WIB</strong> akan dipacking dan diserahkan ke pihak ekspedisi pada hari yang sama. Estimasi waktu perjalanan kurir:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-brand-charcoal">
+              <li><strong>Wilayah Jabodetabek & Jawa</strong>: 1 – 3 hari kerja.</li>
+              <li><strong>Wilayah Bali, Sumatra, & NTB</strong>: 2 – 4 hari kerja.</li>
+              <li><strong>Wilayah Kalimantan & Sulawesi</strong>: 3 – 5 hari kerja.</li>
+              <li><strong>Wilayah Maluku & Papua</strong>: 4 – 7 hari kerja.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pengiriman" data-keywords="lacak resi cek no resi tracking status paket kurir">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">9</span>
+              <span>Bagaimana cara mendapatkan dan melacak nomor resi pengiriman?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pengiriman</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              Nomor resi resmi akan dikirimkan langsung oleh tim Admin Nevora melalui pesan WhatsApp pada malam hari setelah paket di-scan oleh kurir ekspedisi (sekitar pukul 19.00 – 21.00 WIB).
+            </p>
+            <p>
+              Anda dapat mengecek pergerakan posisi paket secara real-time di website resmi ekspedisi terkait (misalnya www.jet.co.id atau sicepat.com) dengan memasukkan nomor resi yang kami berikan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 10 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="pengiriman" data-keywords="packing kemasan dust bag bubble wrap kardus aman kotak">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">10</span>
+              <span>Bagaimana standar pengemasan (packing) produk Nevora?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Pengiriman</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              Keamanan dan kebersihan tas hingga sampai di tangan Anda adalah prioritas mutlak kami. Setiap tas Nevora dikemas dengan standar butik:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5 text-brand-charcoal">
+              <li>Dilengkapi <strong>Exclusive Dust Bag</strong> berbahan lembut untuk penyimpanan jangka panjang.</li>
+              <li>Diberi ganjal kertas pembentuk (*paper stuffing*) agar struktur siluet tas tidak terlipat atau penyok di perjalanan.</li>
+              <li>Dibungkus plastik pelindung tahan air dan dilapisi <strong>Bubble Wrap tebal</strong> secara menyeluruh.</li>
+              <li>Untuk pengiriman antar pulau dan tas bersiluet kaku, dikemas menggunakan kardus (*box packing*) kokoh.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SECTION: GARANSI & RETUR -->
+        <!-- Item 11 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="garansi" data-keywords="garansi rusak cacat tukar pengembalian refund rusak di jalan komplain">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">11</span>
+              <span>Apakah ada garansi jika tas cacat atau salah kirim saat diterima?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Garansi</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              <strong>Ya, ada garansi kepuasan 100%!</strong> Jika produk yang Anda terima mengalami cacat produksi (jahitan terlepas parah, ritsleting macet total, hardware patah) atau terjadi salah kirim warna/model:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-brand-charcoal">
+              <li>Kami akan mengganti dengan unit tas baru atau pengembalian dana (*refund*) penuh.</li>
+              <li>Seluruh biaya ongkos kirim pengembalian dan pengiriman ulang akan <strong>ditanggung 100% oleh Nevora</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 12 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="garansi" data-keywords="syarat retur unboxing video penukaran batas waktu hari klaim">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">12</span>
+              <span>Apa saja syarat dan ketentuan untuk klaim retur?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Garansi</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <ol class="list-decimal pl-5 space-y-1.5 text-brand-charcoal">
+              <li>Mengajukan komplain maksimal <strong>2 x 24 jam</strong> sejak status paket dinyatakan diterima oleh sistem kurir.</li>
+              <li>Menyertakan <strong>video unboxing</strong> tanpa potongan (*no pause/cut*) sejak paket tersegel rapat hingga tas diperiksa.</li>
+              <li>Produk belum pernah dipakai beraktivitas di luar rumah, tidak kotor, dan hangtag/dust bag masih lengkap.</li>
+            </ol>
+            <p class="text-xs text-brand-charcoalMuted pt-1">
+              Hubungi Admin WhatsApp di 0856-4156-5175 untuk panduan alamat retur. Tim kami akan merespon dengan cepat dan ramah.
+            </p>
+          </div>
+        </div>
+
+        <!-- SECTION: MATERIAL & PERAWATAN -->
+        <!-- Item 13 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="material" data-keywords="bahan material vegan leather kulit sintetis tahan air kualitas awet">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">13</span>
+              <span>Mengapa Nevora menggunakan Vegan Leather dan apa keunggulannya?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Material</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <p>
+              Nevora berkomitmen pada filosofi *ethical and cruelty-free fashion*. Material <strong>Premium Vegan Leather</strong> yang kami pilih memiliki berbagai keunggulan nyata:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-brand-charcoal">
+              <li><strong>Tahan Percikan Air & Noda</strong>: Tumpahan air atau kopi tidak langsung meresap dan sangat mudah dilap bersih.</li>
+              <li><strong>Lentur & Tahan Gores</strong>: Formulasi poliuretan berkualitas tinggi menjaga permukaan tas tidak mudah mengelupas (*anti-peeling*) bahkan pada iklim tropis lembap.</li>
+              <li><strong>Bobot Lebih Ringan</strong>: Jauh lebih ringan dibandingkan kulit hewani asli, membuat pundak Anda tidak cepat lelah saat membawa banyak barang.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 14 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sand/80 overflow-hidden shadow-soft transition-all duration-300" data-category="material" data-keywords="cara merawat membersihkan tas mencuci simpan jamur awet perawatan">
+          <button class="faq-btn w-full px-6 py-5 text-left font-serif font-bold text-base sm:text-lg text-brand-charcoal flex items-center justify-between gap-4 group">
+            <span class="group-hover:text-brand-terracotta transition-colors flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-brand-terracottaLight text-brand-terracotta text-xs font-sans font-bold flex items-center justify-center flex-shrink-0">14</span>
+              <span>Bagaimana tips terbaik merawat tas Nevora agar awet bertahun-tahun?</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-warmBeige text-brand-charcoalMuted hidden sm:inline-block">Material</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-terracotta transition-transform duration-300 flex-shrink-0"></i>
+            </div>
+          </button>
+          <div class="faq-content hidden px-6 pb-6 text-sm text-brand-charcoalMuted leading-relaxed border-t border-brand-sand/40 pt-4 space-y-2">
+            <ul class="list-disc pl-5 space-y-1.5 text-brand-charcoal">
+              <li><strong>Pembersihan Rutin</strong>: Usap permukaan tas secara lembut menggunakan kain mikrofiber yang dibasahi sedikit air hangat. Hindari alkohol atau cairan detergen keras.</li>
+              <li><strong>Hindari Panas Berlebih</strong>: Jangan menjemur tas langsung di bawah terik matahari siang hari karena dapat membuat lapisan kulit menjadi kaku.</li>
+              <li><strong>Penyimpanan Tepat</strong>: Saat tidak digunakan, simpan di dalam dust bag bawaan bersama gel silika (*silica gel*) di tempat bersirkulasi udara baik untuk mencegah jamur.</li>
+            </ul>
+            <p class="text-xs text-brand-charcoalMuted pt-1">
+              Untuk panduan lengkap seputar gaya hidup dan perawatan tas, Anda juga dapat membaca artikel di ruang <a href="blog.html" class="text-brand-terracotta font-semibold hover:underline">Jurnal & Inspirasi Nevora</a>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- NO RESULTS EMPTY STATE -->
+      <div id="noResultsState" class="hidden text-center py-16 px-6 bg-white rounded-3xl border border-brand-sand shadow-soft space-y-4">
+        <div class="w-16 h-16 rounded-full bg-brand-terracottaLight text-brand-terracotta flex items-center justify-center mx-auto">
+          <i data-lucide="search-x" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-brand-charcoal">
+          Pertanyaan Tidak Ditemukan
+        </h3>
+        <p class="text-xs sm:text-sm text-brand-charcoalMuted max-w-md mx-auto">
+          Kami tidak menemukan jawaban untuk kata kunci yang Anda masukkan. Jangan khawatir, tim Admin Nevora siap membantu Anda secara langsung!
+        </p>
+        <div class="pt-2">
+          <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20punya%20pertanyaan%20khusus%20yang%20belum%20ada%20di%20FAQ." 
+             target="_blank" 
+             class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-colors shadow-sm">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Tanya Admin via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- STILL HAVE QUESTIONS CTA BANNER -->
+      <div class="p-8 sm:p-12 rounded-3xl bg-brand-warmBeige border border-brand-sand text-center space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Layanan Konsumen 24/7</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal">
+            Masih Memiliki Pertanyaan yang Belum Terjawab?
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-charcoalMuted max-w-xl mx-auto leading-relaxed">
+            Tim layanan pelanggan kami dengan senang hati membantu Anda memilih tas yang tepat, memeriksa status resi, atau menjawab pertanyaan khusus lainnya.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto pt-2">
+          <!-- WhatsApp Card -->
+          <div class="p-5 bg-white rounded-2xl border border-brand-sand/70 text-left space-y-2 shadow-soft hover:shadow-card transition-shadow">
+            <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-serif font-bold text-sm text-brand-charcoal">WhatsApp Cepat</h4>
+            <p class="text-[11px] text-brand-charcoalMuted leading-relaxed">Respon instan 08.00 - 21.00 WIB untuk pemesanan & konsultasi.</p>
+            <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20ingin%20konsultasi%20tas." target="_blank" class="text-xs font-bold text-brand-terracotta hover:underline inline-flex items-center gap-1">
+              <span>Chat Sekarang</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Email Card -->
+          <div class="p-5 bg-white rounded-2xl border border-brand-sand/70 text-left space-y-2 shadow-soft hover:shadow-card transition-shadow">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-serif font-bold text-sm text-brand-charcoal">Email Resmi</h4>
+            <p class="text-[11px] text-brand-charcoalMuted leading-relaxed">Untuk kerjasama bisnis, partnership, atau pesanan korporat.</p>
+            <a href="mailto:niaamelia0619@gmail.com" class="text-xs font-bold text-brand-terracotta hover:underline inline-flex items-center gap-1">
+              <span>Kirim Email</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Instagram Card -->
+          <div class="p-5 bg-white rounded-2xl border border-brand-sand/70 text-left space-y-2 shadow-soft hover:shadow-card transition-shadow">
+            <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-serif font-bold text-sm text-brand-charcoal">Instagram Resmi</h4>
+            <p class="text-[11px] text-brand-charcoalMuted leading-relaxed">Lihat konten OOTD harian & interaksi bersama founder Nia Amelia.</p>
+            <a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" target="_blank" class="text-xs font-bold text-brand-terracotta hover:underline inline-flex items-center gap-1">
+              <span>Follow @niaamlya_</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-charcoal text-brand-creamSoft pt-16 pb-12 border-t border-brand-charcoal/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="block">
+            <span class="font-serif text-2xl font-bold tracking-tight text-white">Nevora</span>
+            <span class="text-[10px] font-medium tracking-[0.25em] text-brand-sand block uppercase mt-0.5">Bags for Your Journey</span>
+          </a>
+          <p class="text-xs text-white/70 leading-relaxed max-w-sm">
+            Koleksi tas eksklusif mulai dari sling bags, backpacks, hingga tote bags yang dirancang untuk menemani mobilitas harian wanita modern dengan keanggunan abadi.
+          </p>
+          <div class="pt-2 flex items-center space-x-4">
+            <a href="https://wa.me/6285641565175" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:niaamelia0619@gmail.com" aria-label="Email" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 3: Navigasi Cepat -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Navigasi</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Katalog Tas</a></li>
+            <li><a href="tentang.html" class="hover:text-brand-terracotta transition-colors">Tentang Kami</a></li>
+            <li><a href="index.html#keunggulan" class="hover:text-brand-terracotta transition-colors">Keunggulan Desain</a></li>
+            <li><a href="blog.html" class="hover:text-brand-terracotta transition-colors">Jurnal & Inspirasi</a></li>
+            <li><a href="faq.html" class="text-brand-terracotta font-semibold">FAQ</a></li>
+            <li><a href="kontak.html" class="hover:text-brand-terracotta transition-colors">Kontak</a></li>
+            <li><a href="admin.html" class="text-brand-sand hover:text-brand-terracotta transition-colors flex items-center gap-1.5 pt-1 border-t border-white/10 mt-2 font-medium"><i data-lucide="settings" class="w-3.5 h-3.5"></i> Kelola Produk (Admin)</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Koleksi Produk -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Koleksi Tas</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Luna Sling Bag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Terra Totebag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Atlas Backpack</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Vanya Shoulder Bag</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Kontak & Layanan -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Layanan Pelanggan</h4>
+          <p class="text-xs text-white/70 leading-relaxed">
+            WhatsApp: 0856-4156-5175<br>
+            Email: niaamelia0619@gmail.com<br>
+            Metode: QRIS Instant Pay & Transfer<br>
+            Fast Response: 08.00 - 21.00 WIB
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Line -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+        <p>© 2026 Nevora. All rights reserved. Founded by Nia Amelia.</p>
+        <p class="text-[11px] text-white/40">Crafted with elegance for modern active women.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <aside aria-label="WhatsApp Quick Contact" class="fixed bottom-6 right-6 z-40 flex items-center group">
+    <div class="hidden sm:block mr-3 bg-white px-3 py-1.5 rounded-full shadow-card text-xs font-semibold text-brand-charcoal opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none border border-brand-sand">
+      Chat dengan Admin Nevora
+    </div>
+    <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20butuh%20bantuan%20terkait%20FAQ." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Hubungi Admin Nevora via WhatsApp"
+       class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-elevated transition-transform transform hover:scale-110 active:scale-95 duration-300">
+      <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+  </aside>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+    if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+    // Accordion Toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-btn');
+      const content = item.querySelector('.faq-content');
+      const chevron = item.querySelector('.faq-chevron');
+
+      btn.addEventListener('click', () => {
+        const isOpen = !content.classList.contains('hidden');
+
+        // Close other open items for clean reading
+        faqItems.forEach(otherItem => {
+          if (otherItem !== item) {
+            otherItem.querySelector('.faq-content').classList.add('hidden');
+            const otherChevron = otherItem.querySelector('.faq-chevron');
+            if (otherChevron) otherChevron.classList.remove('rotate-180');
+          }
+        });
+
+        // Toggle current item
+        if (isOpen) {
+          content.classList.add('hidden');
+          chevron.classList.remove('rotate-180');
+        } else {
+          content.classList.remove('hidden');
+          chevron.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // Category Filter
+    let currentCategory = 'all';
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      const tabs = document.querySelectorAll('.category-tab');
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-brand-charcoal', 'text-white');
+        tab.classList.add('bg-brand-warmBeige', 'text-brand-charcoal');
+      });
+
+      const activeTab = document.getElementById(`tab-${cat}`);
+      if (activeTab) {
+        activeTab.classList.remove('bg-brand-warmBeige', 'text-brand-charcoal');
+        activeTab.classList.add('bg-brand-charcoal', 'text-white');
+      }
+
+      applySearchAndFilter();
+    }
+
+    // Live Search
+    const searchInput = document.getElementById('faqSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const statsEl = document.getElementById('searchResultStats');
+    const matchCountEl = document.getElementById('matchCount');
+    const noResultsEl = document.getElementById('noResultsState');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        if (searchInput.value.trim().length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        applySearchAndFilter();
+      });
+    }
+
+    function clearSearch() {
+      if (searchInput) {
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        applySearchAndFilter();
+        searchInput.focus();
+      }
+    }
+
+    function applySearchAndFilter() {
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      let visibleCount = 0;
+
+      faqItems.forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        const keywords = (item.getAttribute('data-keywords') || '').toLowerCase();
+        const text = item.innerText.toLowerCase();
+
+        const matchesCat = (currentCategory === 'all' || itemCat === currentCategory);
+        const matchesQuery = (query === '' || text.includes(query) || keywords.includes(query));
+
+        if (matchesCat && matchesQuery) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (query !== '') {
+        statsEl.classList.remove('hidden');
+        matchCountEl.innerText = visibleCount;
+      } else {
+        statsEl.classList.add('hidden');
+      }
+
+      if (visibleCount === 0) {
+        noResultsEl.classList.remove('hidden');
+      } else {
+        noResultsEl.classList.add('hidden');
+      }
+    }
+  </script>
+
+  <!-- Cart & QRIS Checkout Engine -->
+  <script src="cart.js"></script>
+</body>
+</html>

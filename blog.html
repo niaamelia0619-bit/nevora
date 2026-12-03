@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal & Inspirasi Gaya — Nevora</title>
+  <meta name="description" content="Kumpulan tips padu-padan tas, panduan merawat tas vegan leather, dan inspirasi gaya hidup wanita modern dari redaksi Nevora.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%22%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>👜</text></svg>">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#FAF7F2',
+              creamSoft: '#FFFDFB',
+              warmBeige: '#F3EDE4',
+              sand: '#E6DCCF',
+              terracotta: '#C86D51',
+              terracottaDark: '#AC573D',
+              terracottaLight: '#F5E6E1',
+              charcoal: '#242220',
+              charcoalMuted: '#5C5651',
+              charcoalLight: '#8C857E',
+              gold: '#C5A880'
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(74, 58, 48, 0.08)',
+            'card': '0 15px 35px -10px rgba(74, 58, 48, 0.12)',
+            'elevated': '0 25px 50px -12px rgba(74, 58, 48, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-terracottaLight selection:text-brand-terracottaDark">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-charcoal text-brand-creamSoft text-xs tracking-wider uppercase py-2 px-4 text-center font-medium border-b border-brand-charcoal/20">
+    <div class="container mx-auto flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-brand-terracotta animate-pulse"></span>
+      <span>Ruang Redaksi Nevora — Inspirasi Gaya & Wawasan Perawatan Tas Wanita</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-sand/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Title & Tagline / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.png" alt="Nevora" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');">
+          <div id="logoTextFallback" class="flex flex-col">
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal group-hover:text-brand-terracotta transition-colors">
+              Nevora
+            </span>
+            <span class="text-[10px] sm:text-xs font-medium tracking-[0.25em] text-brand-charcoalLight uppercase">
+              Bags for Your Journey
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Clean & Minimalist) -->
+        <nav class="hidden md:flex items-center space-x-8 lg:space-x-10">
+          <a href="index.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Beranda</a>
+          <a href="koleksi.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Katalog Koleksi</a>
+          <a href="blog.html" class="text-sm font-bold tracking-wide text-brand-terracotta border-b-2 border-brand-terracotta pb-1">Jurnal & Inspirasi</a>
+          <a href="kontak.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Header Actions: Cart & Mobile Trigger -->
+        <div class="flex items-center space-x-3">
+          <!-- Cart Button -->
+          <button onclick="window.nevoraCart && window.nevoraCart.openDrawer()" class="relative p-2.5 rounded-full bg-brand-warmBeige text-brand-charcoal hover:text-brand-terracotta hover:bg-brand-sand/50 transition-colors" aria-label="Buka Keranjang">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="cart-badge-count absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-terracotta text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+          </button>
+
+          <!-- Mobile Menu Trigger -->
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="p-2 rounded-lg text-brand-charcoal hover:bg-brand-warmBeige transition-colors md:hidden">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-brand-charcoal/50 backdrop-blur-sm hidden md:hidden transition-opacity">
+      <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-brand-cream p-6 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-6 border-b border-brand-sand">
+            <span class="font-serif text-xl font-bold text-brand-charcoal">Nevora</span>
+            <button id="closeMobileMenuBtn" aria-label="Tutup Menu" class="p-2 text-brand-charcoal hover:text-brand-terracotta">
+              <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+          </div>
+          <div class="mt-8 flex flex-col space-y-5">
+            <a href="index.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Beranda</a>
+            <a href="koleksi.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Katalog Koleksi</a>
+            <a href="blog.html" class="mobile-nav-link text-base font-bold text-brand-terracotta">Jurnal & Inspirasi</a>
+            <a href="kontak.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Kontak</a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-brand-sand space-y-3">
+          <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20ingin%20tanya%20seputar%20koleksi%20tas." 
+             target="_blank" 
+             class="flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Pesan via WhatsApp</span>
+          </a>
+          <p class="text-[11px] text-center text-brand-charcoalLight">
+            Nevora · Bags for Your Journey · 085641565175
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- BREADCRUMB -->
+      <nav class="flex items-center gap-2 text-xs text-brand-charcoalLight">
+        <a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a>
+        <span>/</span>
+        <span class="text-brand-charcoal font-semibold">Jurnal & Inspirasi</span>
+      </nav>
+
+      <!-- PAGE TITLE HERO -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-terracotta">Ruang Editorial Nevora</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brand-charcoal leading-tight">
+          Jurnal, Inspirasi, & Gaya Hidup
+        </h1>
+        <p class="text-brand-charcoalMuted text-sm sm:text-base leading-relaxed">
+          Kumpulan panduan berbusana, tips praktis merawat tas berkualitas, dan inspirasi padu-padan harian untuk menemani produktivitas wanita aktif modern.
+        </p>
+      </div>
+
+      <!-- CATEGORY FILTER TABS -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pb-4">
+        <button onclick="filterBlog('all')" id="blogtab-all" class="blog-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white transition-all shadow-sm">
+          Semua Artikel (5)
+        </button>
+        <button onclick="filterBlog('Tips & Trik')" id="blogtab-Tips & Trik" class="blog-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Tips & Trik (1)
+        </button>
+        <button onclick="filterBlog('Craftsmanship')" id="blogtab-Craftsmanship" class="blog-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Craftsmanship (1)
+        </button>
+        <button onclick="filterBlog('Inspirasi Gaya')" id="blogtab-Inspirasi Gaya" class="blog-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Inspirasi Gaya (1)
+        </button>
+        <button onclick="filterBlog('Smart Shopping')" id="blogtab-Smart Shopping" class="blog-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Smart Shopping (1)
+        </button>
+        <button onclick="filterBlog('Karier & Gaya Hidup')" id="blogtab-Karier & Gaya Hidup" class="blog-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-sand/60 transition-all">
+          Karier & Gaya Hidup (1)
+        </button>
+      </div>
+
+      <!-- FEATURED HERO ARTICLE (ARTICLE 5) -->
+      <div class="blog-card bg-white rounded-3xl overflow-hidden border border-brand-sand shadow-card transition-all duration-300 group" data-category="Karier & Gaya Hidup">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 aspect-[16/10] lg:aspect-auto h-full overflow-hidden bg-brand-warmBeige">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" 
+                 alt="Pilihan Tas Kerja Wanita" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 min-h-[320px]">
+          </div>
+          <div class="lg:col-span-5 p-8 sm:p-12 space-y-4">
+            <div class="flex items-center gap-3 text-xs text-brand-charcoalLight">
+              <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-terracottaLight text-brand-terracotta">
+                Featured Editorial
+              </span>
+              <span>•</span>
+              <span>4 Menit Baca</span>
+            </div>
+            
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal group-hover:text-brand-terracotta transition-colors leading-tight">
+              Pilihan Tas Kerja Wanita yang Elegan dan Profesional untuk Tampil Stylish ke Kantor
+            </h2>
+
+            <p class="text-xs sm:text-sm text-brand-charcoalMuted leading-relaxed">
+              Bagi wanita karier modern, tas kerja bukan sekadar wadah untuk menyimpan laptop atau dokumen penting. Tas adalah penunjang citra profesionalitas saat bertemu klien, rapat direksi, maupun menghadiri presentasi penting.
+            </p>
+
+            <div class="pt-2">
+              <a href="artikel-5.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-brand-terracotta transition-colors shadow-sm">
+                <span>Baca Artikel Lengkap</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLES GRID (REMAINING 4 ARTICLES) -->
+      <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+        
+        <!-- Article 1: Tips Packing -->
+        <article class="blog-card bg-white rounded-3xl overflow-hidden border border-brand-sand/70 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group" data-category="Tips & Trik">
+          <div>
+            <a href="artikel-1.html" class="block aspect-[16/10] overflow-hidden bg-brand-warmBeige">
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" 
+                   alt="Tips Packing Tas Rapi" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </a>
+            <div class="p-8 space-y-3">
+              <div class="flex items-center justify-between text-xs text-brand-charcoalLight">
+                <span class="text-brand-terracotta font-bold uppercase tracking-wider text-[11px]">Tips & Trik</span>
+                <span>3 Menit Baca</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-brand-charcoal group-hover:text-brand-terracotta transition-colors leading-snug">
+                <a href="artikel-1.html">Tips Packing Tas Rapi untuk Wanita Aktif: Dari Dokumen Kantor hingga Makeup Essentials</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-charcoalMuted line-clamp-3 leading-relaxed">
+                Bagi wanita dinamis, tas seringkali terasa seperti “koper mini” yang menampung seluruh kebutuhan harian. Pelajari rahasia kompartemen rapi agar tidak lagi repot mencari barang di saat genting.
+              </p>
+            </div>
+          </div>
+          <div class="p-8 pt-0">
+            <a href="artikel-1.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-terracotta hover:text-brand-terracottaDark">
+              <span>Baca Selengkapnya</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 2: Anatomi Tas -->
+        <article class="blog-card bg-white rounded-3xl overflow-hidden border border-brand-sand/70 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group" data-category="Craftsmanship">
+          <div>
+            <a href="artikel-2.html" class="block aspect-[16/10] overflow-hidden bg-brand-warmBeige">
+              <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=800&q=80" 
+                   alt="Anatomi Tas Berkualitas" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </a>
+            <div class="p-8 space-y-3">
+              <div class="flex items-center justify-between text-xs text-brand-charcoalLight">
+                <span class="text-brand-terracotta font-bold uppercase tracking-wider text-[11px]">Craftsmanship</span>
+                <span>4 Menit Baca</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-brand-charcoal group-hover:text-brand-terracotta transition-colors leading-snug">
+                <a href="artikel-2.html">Anatomi Sebuah Tas Berkualitas: Mengapa Detail Jahitan dan Bahan Sangat Menentukan</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-charcoalMuted line-clamp-3 leading-relaxed">
+                Pernahkah Anda membeli tas yang terlihat menawan di foto namun dalam hitungan minggu ritsletingnya macet atau talinya mulai lepas? Kenali 4 elemen penting anatomi tas berkualitas butik sebelum berinvestasi.
+              </p>
+            </div>
+          </div>
+          <div class="p-8 pt-0">
+            <a href="artikel-2.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-terracotta hover:text-brand-terracottaDark">
+              <span>Baca Selengkapnya</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 3: Mix and Match -->
+        <article class="blog-card bg-white rounded-3xl overflow-hidden border border-brand-sand/70 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group" data-category="Inspirasi Gaya">
+          <div>
+            <a href="artikel-3.html" class="block aspect-[16/10] overflow-hidden bg-brand-warmBeige">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" 
+                   alt="Mix and Match Warna Tas" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </a>
+            <div class="p-8 space-y-3">
+              <div class="flex items-center justify-between text-xs text-brand-charcoalLight">
+                <span class="text-brand-terracotta font-bold uppercase tracking-wider text-[11px]">Inspirasi Gaya</span>
+                <span>3 Menit Baca</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-brand-charcoal group-hover:text-brand-terracotta transition-colors leading-snug">
+                <a href="artikel-3.html">Panduan Mix and Match Warna Tas dan Aksesori untuk Tampilan Kasual yang Chic</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-charcoalMuted line-clamp-3 leading-relaxed">
+                Tampil kasual bukan berarti Anda harus mengorbankan keanggunan. Kuncinya terletak pada permainan warna netral hangat dan kontras yang seimbang antara pakaian dan tas yang Anda jinjing.
+              </p>
+            </div>
+          </div>
+          <div class="p-8 pt-0">
+            <a href="artikel-3.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-terracotta hover:text-brand-terracottaDark">
+              <span>Baca Selengkapnya</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 4: Timeless vs Trend -->
+        <article class="blog-card bg-white rounded-3xl overflow-hidden border border-brand-sand/70 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group" data-category="Smart Shopping">
+          <div>
+            <a href="artikel-4.html" class="block aspect-[16/10] overflow-hidden bg-brand-warmBeige">
+              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" 
+                   alt="Tas Timeless vs Trend" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </a>
+            <div class="p-8 space-y-3">
+              <div class="flex items-center justify-between text-xs text-brand-charcoalLight">
+                <span class="text-brand-terracotta font-bold uppercase tracking-wider text-[11px]">Smart Shopping</span>
+                <span>3 Menit Baca</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-brand-charcoal group-hover:text-brand-terracotta transition-colors leading-snug">
+                <a href="artikel-4.html">Tas Timeless vs Trend: Mana yang Sebaiknya Anda Investasikan?</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-charcoalMuted line-clamp-3 leading-relaxed">
+                Dunia mode bergerak sangat cepat. Tren musiman datang dan pergi hanya dalam hitungan bulan, meninggalkan tas-tas bermotif ramai menumpuk di lemari pakaian tanpa terpakai. Kenali keuntungan berinvestasi pada siluet abadi.
+              </p>
+            </div>
+          </div>
+          <div class="p-8 pt-0">
+            <a href="artikel-4.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-terracotta hover:text-brand-terracottaDark">
+              <span>Baca Selengkapnya</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- BOTTOM BANNER -->
+      <div class="p-10 sm:p-14 rounded-3xl bg-brand-warmBeige border border-brand-sand text-center space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Konsultasi Gaya Pribadi</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal">
+          Ingin Saran Padu-padan Tas Khusus untuk Acara Anda?
+        </h3>
+        <p class="text-xs sm:text-sm text-brand-charcoalMuted max-w-xl mx-auto leading-relaxed">
+          Diskusikan pakaian OOTD Anda dengan tim stylist Nevora melalui WhatsApp untuk mendapatkan rekomendasi model tas dan warna yang paling serasi.
+        </p>
+        <div class="pt-2">
+          <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20ingin%20konsultasi%20padu-padan%20tas." 
+             target="_blank" 
+             class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-brand-terracotta transition-colors shadow-sm">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Konsultasi Gaya via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ARTICLE MODAL READER (Full Screen Editorial Modal) -->
+  <div id="blogModal" class="fixed inset-0 z-50 bg-brand-charcoal/70 backdrop-blur-md hidden flex items-center justify-center p-4 sm:p-6 transition-opacity">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-10 relative shadow-2xl border border-brand-sand">
+      
+      <button onclick="closeBlogModal()" class="absolute top-6 right-6 p-2 rounded-full text-brand-charcoal hover:bg-brand-warmBeige transition-colors" aria-label="Tutup">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div id="blogModalContent" class="space-y-4">
+        <!-- Injected via JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-charcoal text-brand-creamSoft pt-16 pb-12 border-t border-brand-charcoal/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="block">
+            <span class="font-serif text-2xl font-bold tracking-tight text-white">Nevora</span>
+            <span class="text-[10px] font-medium tracking-[0.25em] text-brand-sand block uppercase mt-0.5">Bags for Your Journey</span>
+          </a>
+          <p class="text-xs text-white/70 leading-relaxed max-w-sm">
+            Koleksi tas eksklusif mulai dari sling bags, backpacks, hingga tote bags yang dirancang untuk menemani mobilitas harian wanita modern dengan keanggunan abadi.
+          </p>
+          <div class="pt-2 flex items-center space-x-4">
+            <a href="https://wa.me/6285641565175" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:niaamelia0619@gmail.com" aria-label="Email" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 3: Navigasi Cepat -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Navigasi</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Katalog Tas</a></li>
+            <li><a href="tentang.html" class="hover:text-brand-terracotta transition-colors">Tentang Kami</a></li>
+            <li><a href="index.html#keunggulan" class="hover:text-brand-terracotta transition-colors">Keunggulan Desain</a></li>
+            <li><a href="blog.html" class="text-brand-terracotta font-semibold">Jurnal & Inspirasi</a></li>
+            <li><a href="faq.html" class="hover:text-brand-terracotta transition-colors">FAQ</a></li>
+            <li><a href="kontak.html" class="hover:text-brand-terracotta transition-colors">Kontak</a></li>
+            <li><a href="admin.html" class="text-brand-sand hover:text-brand-terracotta transition-colors flex items-center gap-1.5 pt-1 border-t border-white/10 mt-2 font-medium"><i data-lucide="settings" class="w-3.5 h-3.5"></i> Kelola Produk (Admin)</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Koleksi Produk -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Koleksi Tas</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Luna Sling Bag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Terra Totebag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Atlas Backpack</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Vanya Shoulder Bag</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Kontak & Pembayaran -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Layanan Pelanggan</h4>
+          <p class="text-xs text-white/70 leading-relaxed">
+            WhatsApp: 0856-4156-5175<br>
+            Email: niaamelia0619@gmail.com<br>
+            Metode: QRIS Instant Pay & Transfer<br>
+            Fast Response: 08.00 - 21.00 WIB
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Line -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+        <p>© 2026 Nevora. All rights reserved. Founded by Nia Amelia.</p>
+        <p class="text-[11px] text-white/40">Crafted with elegance for modern active women.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <aside aria-label="WhatsApp Quick Contact" class="fixed bottom-6 right-6 z-40 flex items-center group">
+    <div class="hidden sm:block mr-3 bg-white px-3 py-1.5 rounded-full shadow-card text-xs font-semibold text-brand-charcoal opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none border border-brand-sand">
+      Chat dengan Admin Nevora
+    </div>
+    <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20tertarik%20dengan%20koleksi%20tas%20Nevora." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Hubungi Admin Nevora via WhatsApp"
+       class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-elevated transition-transform transform hover:scale-110 active:scale-95 duration-300">
+      <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+  </aside>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+    if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+    // Category Filter
+    function filterBlog(category) {
+      const cards = document.querySelectorAll('.blog-card');
+      const tabs = document.querySelectorAll('.blog-tab');
+
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-brand-charcoal', 'text-white');
+        tab.classList.add('bg-brand-warmBeige', 'text-brand-charcoal');
+      });
+
+      const activeTab = document.getElementById(`blogtab-${category}`);
+      if (activeTab) {
+        activeTab.classList.remove('bg-brand-warmBeige', 'text-brand-charcoal');
+        activeTab.classList.add('bg-brand-charcoal', 'text-white');
+      }
+
+      cards.forEach(card => {
+        const itemCat = card.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Article Data for Full Reader
+    const articlesData = {
+      1: {
+        category: 'Tips & Trik',
+        date: '1 November 2026',
+        author: 'Nevora Editorial (Nia Amelia)',
+        title: 'Tips Packing Tas Rapi untuk Wanita Aktif: Dari Dokumen Kantor hingga Makeup Essentials',
+        image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80',
+        productId: 'terra-tote',
+        productName: 'Nevora Terra Totebag',
+        productPrice: 'Rp 195.000',
+        productImg: 'images/terra-tote.jpg',
+        content: `
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Bagi wanita dinamis, tas seringkali terasa seperti “koper mini” yang menampung seluruh kebutuhan harian. Mulai dari laptop kerja, pouch makeup, dompet, kunci, kabel charger, hingga botol minum. Seringkali tas menjadi terlalu penuh dan berantakan sehingga memakan waktu lama saat mencari barang penting.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">1. Kelompokkan dengan Pouch Terpisah</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Hindari menaruh perlengkapan kecil secara lepas di dalam tas. Gunakan pouch khusus kosmetik kecil dan organizer kabel terpisah. Tas seperti <strong>Nevora Terra Totebag</strong> memiliki kompartemen khusus yang memudahkan Anda menyusun pouch ini secara vertikal tanpa bertumpuk.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">2. Taruh Barang Terberat di Bagian Bawah & Dekat Tubuh</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Prinsip ergonomis ini sangat berguna untuk tas selempang maupun ransel seperti <strong>Nevora Atlas Backpack</strong>. Menempatkan beban berat seperti laptop atau buku tebal di bagian belakang/bawah membuat distribusi berat seimbang dan tidak membebani bahu Anda.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">3. Rutin Audit Barang Bawaan Setiap Akhir Pekan</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Keluarkan struk belanjaan lama, permen yang terlupakan, atau kertas yang sudah tidak terpakai. Menjaga tas tetap ringan tidak hanya membuat pundak nyaman, tetapi juga menjaga bentuk struktur tas agar tetap kokoh dan tidak cepat melar.
+          </p>
+        `
+      },
+      2: {
+        category: 'Craftsmanship',
+        date: '1 November 2026',
+        author: 'Nevora Craft Team',
+        title: 'Anatomi Sebuah Tas Berkualitas: Mengapa Detail Jahitan dan Bahan Sangat Menentukan',
+        image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1000&q=80',
+        productId: 'vanya-shoulder',
+        productName: 'Nevora Vanya Shoulder Bag',
+        productPrice: 'Rp 210.000',
+        productImg: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80',
+        content: `
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Pernahkah Anda membeli tas yang terlihat menawan di foto katalog, namun dalam hitungan minggu ritsletingnya macet, tepiannya mengelupas, atau talinya mulai lepas saat membawa laptop? Detail kecil adalah pembeda sejati antara tas biasa dan tas berkualitas tinggi.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">1. Kekuatan Benang & Presisi Jahitan Ganda</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Jahitan ganda (*double-stitch*) pada titik tumpu tali pegangan memastikan tas mampu menahan beban hingga 5–7 kg tanpa risiko robek. Di Nevora, kami menggunakan benang nilon berlapis lilin yang tahan gesekan tinggi.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">2. Kualitas Hardware Emas Anti-Oksidasi</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Pengait dan ritsleting berbahan zinc alloy dengan lapisan pelindung anti-oksidasi membuat kilau emas tetap awet dan tidak cepat menghitam saat terkena keringat atau kelembapan udara tropis.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">3. Lapisan Dalam (Lining) yang Rapi</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Kain furing di bagian dalam tas berkualitas tidak boleh berkerut atau terasa tipis seperti plastik. Furing yang kokoh melindungi tas dari tumpahan bedak atau gesekan kunci.
+          </p>
+        `
+      },
+      3: {
+        category: 'Inspirasi Gaya',
+        date: '1 November 2026',
+        author: 'Style Columnist',
+        title: 'Panduan Mix and Match Warna Tas dan Aksesori untuk Tampilan Kasual yang Chic',
+        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=80',
+        productId: 'luna-sling',
+        productName: 'Nevora Luna Sling Bag',
+        productPrice: 'Rp 175.000',
+        productImg: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80',
+        content: `
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Tampil kasual bukan berarti Anda harus mengorbankan keanggunan. Kuncinya terletak pada permainan warna netral hangat dan kontras yang seimbang antara pakaian dan tas yang Anda jinjing.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">1. Sentuhan Earthy Tone untuk Pakaian Monokrom</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Padukan kemeja putih katun oversized atau sweater rajut cream dengan <strong>Nevora Luna Sling Bag</strong> bernuansa hangat (Terracotta atau Nude Almond). Warna tanah menghidupkan penampilan monokrom tanpa terkesan mencolok berlebihan.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">2. Sesuaikan Logam Aksesori dengan Hardware Tas</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Jika tas Anda memiliki aksen emas (*gold hardware*), gunakan anting, jam tangan, atau kalung bernuansa emas pula untuk menyatukan keseluruhan look secara harmonis.
+          </p>
+        `
+      },
+      4: {
+        category: 'Smart Shopping',
+        date: '1 November 2026',
+        author: 'Wardrobe Specialist',
+        title: 'Tas Timeless vs Trend: Mana yang Sebaiknya Anda Investasikan?',
+        image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80',
+        productId: 'luna-sling',
+        productName: 'Nevora Luna Sling Bag',
+        productPrice: 'Rp 175.000',
+        productImg: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80',
+        content: `
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Dunia mode bergerak sangat cepat. Tren musiman datang dan pergi hanya dalam hitungan bulan, meninggalkan tas-tas bermotif ramai menumpuk di lemari pakaian tanpa terpakai.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">1. Nilai Guna Jangka Panjang</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Bentuk tas yang terstruktur, minimalis, dan fungsional seperti totebag klasik atau sling bag minimalis akan selalu relevan hingga 3–5 tahun mendatang. Berinvestasi pada siluet ini menjamin tas Anda selalu siap dipakai untuk acara apa pun tanpa takut terlihat kuno.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">2. Efisiensi Biaya per Pemakaian (Cost per Wear)</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Tas seharga Rp 200.000 yang Anda pakai 150 kali dalam setahun memiliki nilai investasi yang jauh lebih tinggi daripada tas murah tren musiman yang hanya dipakai 2 kali sebelum talinya rusak.
+          </p>
+        `
+      },
+      5: {
+        category: 'Karier & Gaya Hidup',
+        date: '1 November 2026',
+        author: 'Career & Life Column',
+        title: 'Pilihan Tas Kerja Wanita yang Elegan dan Profesional untuk Tampil Stylish ke Kantor',
+        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80',
+        productId: 'atlas-backpack',
+        productName: 'Nevora Atlas Backpack',
+        productPrice: 'Rp 285.000',
+        productImg: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+        content: `
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Bagi wanita karier modern, tas kerja bukan sekadar wadah untuk menyimpan laptop atau dokumen penting. Tas adalah penunjang profesionalisme saat bertemu klien maupun menghadiri rapat penting.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">1. Menyesuaikan dengan Karakter Profesi</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Untuk profesi yang dinamis dan sering berpindah tempat atau menggunakan transportasi umum, <strong>Nevora Atlas Backpack</strong> memberikan kenyamanan maksimal tanpa membuat pundak pegal. Sementara untuk profesi corporate, hukum, atau client-facing, <strong>Nevora Terra Totebag</strong> dan <strong>Vanya Shoulder Bag</strong> memberikan impresi terpercaya dan berkelas.
+          </p>
+          <h4 class="font-serif font-bold text-lg text-brand-charcoal mb-2">2. Pilihan Warna Netral yang Fleksibel</h4>
+          <p class="text-sm sm:text-base text-brand-charcoalMuted leading-relaxed mb-4">
+            Pilihlah warna netral seperti Classic Black, Nude Almond, atau Slate Gray yang mudah dipadukan dengan blazer formal maupun kemeja kasual saat hari kerja santai (*casual Friday*).
+          </p>
+        `
+      }
+    };
+
+    function openBlogModal(id) {
+      const article = articlesData[id];
+      if (!article) return;
+      const modal = document.getElementById('blogModal');
+      const container = document.getElementById('blogModalContent');
+
+      // WhatsApp share link
+      const waShareText = encodeURIComponent(`Baca inspirasi gaya menarik dari Nevora: "${article.title}"`);
+      const waShareUrl = `https://api.whatsapp.com/send?text=${waShareText}`;
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-terracotta">
+              <span>${article.category}</span>
+              <span>•</span>
+              <span class="text-brand-charcoalLight">${article.date}</span>
+            </div>
+            <a href="${waShareUrl}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Bagikan</span>
+            </a>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-charcoal leading-snug">
+            ${article.title}
+          </h2>
+
+          <p class="text-xs text-brand-charcoalLight font-medium">
+            Penulis: ${article.author}
+          </p>
+
+          <div class="aspect-[16/9] rounded-2xl overflow-hidden my-6 bg-brand-warmBeige">
+            <img src="${article.image}" alt="${article.title}" class="w-full h-full object-cover">
+          </div>
+
+          <div class="w-16 h-0.5 bg-brand-terracotta my-6"></div>
+
+          <div class="prose max-w-none text-brand-charcoal leading-relaxed">
+            ${article.content}
+          </div>
+
+          <!-- Featured Product in Article -->
+          ${article.productId ? `
+          <div class="mt-8 p-5 sm:p-6 bg-brand-warmBeige rounded-2xl border border-brand-sand flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 w-full sm:w-auto">
+              <img src="${article.productImg}" alt="${article.productName}" class="w-16 h-16 rounded-xl object-cover shadow-sm flex-shrink-0">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-terracotta">Rekomendasi di Artikel Ini</span>
+                <h4 class="font-serif font-bold text-base text-brand-charcoal">${article.productName}</h4>
+                <span class="text-xs font-bold text-brand-charcoal">${article.productPrice}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+              <button onclick="if(window.nevoraCart){ window.nevoraCart.addItem('${article.productId}'); closeBlogModal(); }" class="px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-colors shadow-sm">
+                + Keranjang
+              </button>
+              <a href="koleksi.html" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-brand-charcoal border border-brand-sand hover:bg-brand-warmBeige transition-colors">
+                Katalog
+              </a>
+            </div>
+          </div>
+          ` : ''}
+
+          <div class="pt-8 border-t border-brand-sand/60 mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="text-xs text-brand-charcoalLight font-medium">Nevora Editorial Series</span>
+            <button onclick="closeBlogModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-brand-terracotta transition-colors">
+              Tutup Artikel
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeBlogModal() {
+      const modal = document.getElementById('blogModal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Close on backdrop click
+    document.getElementById('blogModal').addEventListener('click', (e) => {
+      if (e.target.id === 'blogModal') {
+        closeBlogModal();
+      }
+    });
+
+    // Close on ESC key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBlogModal();
+    });
+  </script>
+
+  <!-- Cart & QRIS Checkout Engine -->
+  <script src="cart.js"></script>
+</body>
+</html>

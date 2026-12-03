@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Kami — Cerita & Filosofi Nevora</title>
+  <meta name="description" content="Kisah perjalanan Nevora: filosofi era baru tas wanita elegan, dedikasi bahan vegan leather pilihan, dan pesan dari founder Nia Amelia.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%22%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>👜</text></svg>">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#FAF7F2',
+              creamSoft: '#FFFDFB',
+              warmBeige: '#F3EDE4',
+              sand: '#E6DCCF',
+              terracotta: '#C86D51',
+              terracottaDark: '#AC573D',
+              terracottaLight: '#F5E6E1',
+              charcoal: '#242220',
+              charcoalMuted: '#5C5651',
+              charcoalLight: '#8C857E',
+              gold: '#C5A880'
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(74, 58, 48, 0.08)',
+            'card': '0 15px 35px -10px rgba(74, 58, 48, 0.12)',
+            'elevated': '0 25px 50px -12px rgba(74, 58, 48, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-terracottaLight selection:text-brand-terracottaDark">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-charcoal text-brand-creamSoft text-xs tracking-wider uppercase py-2 px-4 text-center font-medium border-b border-brand-charcoal/20">
+    <div class="container mx-auto flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-brand-terracotta animate-pulse"></span>
+      <span>Nevora — Perjalanan Sebuah Tas yang Dirancang untuk Menginspirasi Rasa Percaya Diri</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-sand/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Title & Tagline / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.png" alt="Nevora" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');">
+          <div id="logoTextFallback" class="flex flex-col">
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal group-hover:text-brand-terracotta transition-colors">
+              Nevora
+            </span>
+            <span class="text-[10px] sm:text-xs font-medium tracking-[0.25em] text-brand-charcoalLight uppercase">
+              Bags for Your Journey
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Clean & Minimalist) -->
+        <nav class="hidden md:flex items-center space-x-8 lg:space-x-10">
+          <a href="index.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Beranda</a>
+          <a href="koleksi.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Katalog Koleksi</a>
+          <a href="blog.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Jurnal & Inspirasi</a>
+          <a href="kontak.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Header Actions: Cart & Mobile Trigger -->
+        <div class="flex items-center space-x-3">
+          <!-- Cart Button -->
+          <button onclick="window.nevoraCart && window.nevoraCart.openDrawer()" class="relative p-2.5 rounded-full bg-brand-warmBeige text-brand-charcoal hover:text-brand-terracotta hover:bg-brand-sand/50 transition-colors" aria-label="Buka Keranjang">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="cart-badge-count absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-terracotta text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+          </button>
+
+          <!-- Mobile Menu Trigger -->
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="p-2 rounded-lg text-brand-charcoal hover:bg-brand-warmBeige transition-colors md:hidden">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-brand-charcoal/50 backdrop-blur-sm hidden md:hidden transition-opacity">
+      <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-brand-cream p-6 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-6 border-b border-brand-sand">
+            <span class="font-serif text-xl font-bold text-brand-charcoal">Nevora</span>
+            <button id="closeMobileMenuBtn" aria-label="Tutup Menu" class="p-2 text-brand-charcoal hover:text-brand-terracotta">
+              <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+          </div>
+          <div class="mt-8 flex flex-col space-y-5">
+            <a href="index.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Beranda</a>
+            <a href="koleksi.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Katalog Koleksi</a>
+            <a href="blog.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Jurnal & Inspirasi</a>
+            <a href="kontak.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Kontak</a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-brand-sand space-y-3">
+          <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20ingin%20tanya%20seputar%20koleksi%20tas." 
+             target="_blank" 
+             class="flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Pesan via WhatsApp</span>
+          </a>
+          <p class="text-[11px] text-center text-brand-charcoalLight">
+            Nevora · Bags for Your Journey · 085641565175
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      
+      <!-- BREADCRUMB -->
+      <nav class="flex items-center gap-2 text-xs text-brand-charcoalLight">
+        <a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a>
+        <span>/</span>
+        <span class="text-brand-charcoal font-semibold">Tentang Kami</span>
+      </nav>
+
+      <!-- 1. PAGE HEADER HERO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-warmBeige border border-brand-sand text-xs font-semibold uppercase tracking-widest text-brand-terracotta">
+            <i data-lucide="feather" class="w-4 h-4"></i>
+            <span>Filosofi & Kisah Brand</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-charcoal leading-[1.15]">
+            Ruang di Mana Gaya, Kualitas, & Makna Bertemu
+          </h1>
+
+          <p class="text-brand-charcoalMuted text-base sm:text-lg leading-relaxed">
+            Nevora lahir dari keyakinan sederhana: bahwa sebuah tas yang baik tidak hanya membawa barang kebutuhan harian Anda, tetapi juga mengangkat rasa percaya diri di setiap langkah yang Anda tempuh.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold text-brand-charcoalMuted">
+            <span class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-brand-sand shadow-sm">
+              <i data-lucide="sparkles" class="w-4 h-4 text-brand-terracotta"></i> 100% Ethical Vegan Leather
+            </span>
+            <span class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-brand-sand shadow-sm">
+              <i data-lucide="heart" class="w-4 h-4 text-brand-terracotta"></i> Handcrafted & Curated
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative">
+            <div class="rounded-3xl overflow-hidden shadow-elevated border-8 border-white aspect-[4/5] bg-brand-warmBeige">
+              <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Atelier Nevora" 
+                   class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-card border border-brand-sand max-w-xs hidden sm:block">
+              <p class="font-serif text-xl font-bold text-brand-charcoal">"Novel Era"</p>
+              <p class="text-[11px] text-brand-charcoalLight mt-1">Evolusi desain tas yang abadi, fungsional, dan relevan sepanjang masa.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2. CERITA NEVORA (NARASI UTAMA) -->
+      <section class="bg-white rounded-3xl p-8 sm:p-14 border border-brand-sand shadow-soft space-y-8">
+        <div class="max-w-3xl space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Cerita Nevora</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal">
+            Berawal dari Kecintaan pada Detail & Gaya Hidup Modern
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm sm:text-base text-brand-charcoalMuted leading-relaxed">
+          <div class="space-y-4">
+            <p>
+              Berawal dari kecintaan yang mendalam terhadap dunia fashion, kreativitas, dan ritme dinamis wanita aktif masa kini. Ketertarikan terhadap perpaduan desain yang fungsional, pemilihan bahan berkualitas, serta detail yang tertata rapi menjadi inspirasi awal dalam menghadirkan setiap tas pilihan kami.
+            </p>
+            <p>
+              Bagi kami, merancang dan mengurasi sebuah tas bukan sekadar menciptakan wadah kosong untuk menampung barang bawaan. Ada kebahagiaan tersendiri dalam setiap prosesnya: mulai dari merencanakan konsep siluet, memilih kombinasi warna bernuansa hangat, menguji ketahanan material terhadap gesekan, hingga melihat produk akhir yang siap menemani aktivitas harian Anda.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <p>
+              Dari kecintaan sederhana tersebut, <strong>Nevora</strong> hadir sebagai ruang untuk menuangkan kreativitas sekaligus menghadirkan produk tas yang tidak hanya <em>stylish</em>, tetapi juga fungsional dan memiliki sentuhan personal yang intim.
+            </p>
+            <p>
+              Nama <strong>Nevora</strong> sendiri berakar dari gabungan <em>"Novel / New Era"</em>—sebuah komitmen untuk menolak tren cepat rusak (*fast fashion*) dan menggantinya dengan produk berkarakter kuat yang menemani perjalanan karier, studi, dan petualangan santai Anda bertahun-tahun ke depan.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Highlight Pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-brand-sand/60">
+          <div class="p-5 rounded-2xl bg-brand-creamSoft border border-brand-sand">
+            <h4 class="font-serif font-bold text-brand-charcoal mb-1 text-lg">Keanggunan Abadi</h4>
+            <p class="text-xs text-brand-charcoalMuted">Bentuk minimalis terstruktur yang mudah dipadukan dengan berbagai outfit pakaian tanpa pernah terasa ketinggalan zaman.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-brand-creamSoft border border-brand-sand">
+            <h4 class="font-serif font-bold text-brand-charcoal mb-1 text-lg">Kepraktisan Nyata</h4>
+            <p class="text-xs text-brand-charcoalMuted">Kompartemen internal yang lapang dan aman untuk laptop, dokumen kerja, dompet, smartphone, hingga pouch kosmetik.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-brand-creamSoft border border-brand-sand">
+            <h4 class="font-serif font-bold text-brand-charcoal mb-1 text-lg">Material Bertanggung Jawab</h4>
+            <p class="text-xs text-brand-charcoalMuted">Menggunakan premium vegan leather bebas kekejaman hewani yang lembut namun teruji tahan gores dan tidak mudah terkelupas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROFIL FOUNDER (NIA AMELIA) -->
+      <section class="bg-brand-creamSoft rounded-3xl p-8 sm:p-14 border border-brand-sand shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="relative max-w-sm mx-auto">
+              <div class="rounded-3xl overflow-hidden shadow-card border-4 border-white aspect-[3/4] bg-brand-warmBeige">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                     alt="Nia Amelia - Founder of Nevora" 
+                     class="w-full h-full object-cover">
+              </div>
+              <div class="absolute -bottom-4 -right-4 bg-brand-charcoal text-white px-5 py-3 rounded-2xl shadow-elevated">
+                <p class="text-xs font-serif font-bold">Nia Amelia</p>
+                <p class="text-[10px] text-brand-sand uppercase tracking-wider">Founder & Creative Director</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Di Balik Layar</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal">
+              Sebuah Pesan dari Founder
+            </h2>
+
+            <div class="space-y-4 text-sm sm:text-base text-brand-charcoalMuted leading-relaxed italic border-l-2 border-brand-terracotta pl-6">
+              <p>
+                "Sebagai wanita yang sering berpindah-pindah antara pekerjaan, rapat, dan waktu bersantai bersama keluarga, saya sering kesulitan menemukan tas yang pas: banyak tas yang cantik di luar namun bagian dalamnya berantakan tanpa sekat yang berguna, atau sebaliknya tas fungsional yang terlihat kaku."
+              </p>
+              <p>
+                "Nevora didirikan untuk menjembatani dua kebutuhan tersebut. Kami merancang setiap tas dengan penuh kehati-hatian—memastikan talinya empuk saat menempel di pundak, ritsletingnya meluncur mulus tanpa macet, dan warna-warnanya memancarkan kehangatan elegan."
+              </p>
+            </div>
+
+            <div class="pt-4 flex items-center gap-4">
+              <a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" 
+                 target="_blank" 
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-brand-terracotta transition-colors shadow-sm">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span>Instagram: @niaamlya_</span>
+              </a>
+              <a href="mailto:niaamelia0619@gmail.com" 
+                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-brand-sand text-brand-charcoal hover:bg-brand-warmBeige transition-colors shadow-sm">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span>Email Langsung</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. CRAFTSMANSHIP PROCESS (PROSES PRODUKSI) -->
+      <section class="space-y-12">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Craftsmanship & Dedikasi</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal">
+            Bagaimana Setiap Tas Diciptakan
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-charcoalMuted">
+            Dari sketsa awal hingga paket tiba di depan pintu rumah Anda:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          
+          <!-- Step 1 -->
+          <div class="p-6 rounded-3xl bg-white border border-brand-sand shadow-soft flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center">
+              <i data-lucide="pen-tool" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-brand-charcoalLight uppercase tracking-wider">Tahap 01</span>
+              <h4 class="font-serif text-lg font-bold text-brand-charcoal">Konsep & Siluet</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Riset ergonomis mengenai dimensi tubuh wanita dan proporsi barang bawaan harian untuk menciptakan siluet yang proporsional.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="p-6 rounded-3xl bg-white border border-brand-sand shadow-soft flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-brand-charcoalLight uppercase tracking-wider">Tahap 02</span>
+              <h4 class="font-serif text-lg font-bold text-brand-charcoal">Seleksi Material</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Pemilihan kulit sintetis bertekstur halus (*smooth vegan leather*), kain kanvas tahan air (*water-repellent*), serta aksen emas tahan karat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="p-6 rounded-3xl bg-white border border-brand-sand shadow-soft flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center">
+              <i data-lucide="scissors" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-brand-charcoalLight uppercase tracking-wider">Tahap 03</span>
+              <h4 class="font-serif text-lg font-bold text-brand-charcoal">Presisi Jahitan</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Pengerjaan jahitan ganda (*double-stitch*) pada titik tumpu beban dan pemasangan ritsleting berstandar presisi tinggi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="p-6 rounded-3xl bg-white border border-brand-sand shadow-soft flex flex-col justify-between space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center">
+              <i data-lucide="package-check" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-brand-charcoalLight uppercase tracking-wider">Tahap 04</span>
+              <h4 class="font-serif text-lg font-bold text-brand-charcoal">Quality Control</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Pemeriksaan ketat setiap sudut produk sebelum dibungkus dengan *dust bag* kain eksklusif dan kardus pelindung pengiriman.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. CALL TO ACTION TO CATALOG -->
+      <section class="p-10 sm:p-14 rounded-3xl bg-brand-charcoal text-white text-center space-y-6 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-brand-terracotta/20 blur-3xl pointer-events-none"></div>
+        <div class="max-w-2xl mx-auto space-y-4 relative z-10">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-sand">Bags for Your Journey</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+            Temukan Tas yang Dirancang untuk Kisah Anda
+          </h2>
+          <p class="text-white/70 text-xs sm:text-sm leading-relaxed">
+            Dari Luna Sling Bag yang santai hingga Atlas Backpack yang tahan air, seluruh koleksi kami siap menemani setiap momen berharga Anda.
+          </p>
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="koleksi.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-colors shadow-elevated">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>Jelajahi Katalog Koleksi</span>
+            </a>
+            <a href="kontak.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>Hubungi Layanan Kami</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-charcoal text-brand-creamSoft pt-16 pb-12 border-t border-brand-charcoal/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="block">
+            <span class="font-serif text-2xl font-bold tracking-tight text-white">Nevora</span>
+            <span class="text-[10px] font-medium tracking-[0.25em] text-brand-sand block uppercase mt-0.5">Bags for Your Journey</span>
+          </a>
+          <p class="text-xs text-white/70 leading-relaxed max-w-sm">
+            Koleksi tas eksklusif mulai dari sling bags, backpacks, hingga tote bags yang dirancang untuk menemani mobilitas harian wanita modern dengan keanggunan abadi.
+          </p>
+          <div class="pt-2 flex items-center space-x-4">
+            <a href="https://wa.me/6285641565175" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:niaamelia0619@gmail.com" aria-label="Email" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 3: Navigasi Cepat -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Navigasi</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Katalog Tas</a></li>
+            <li><a href="tentang.html" class="text-brand-terracotta font-semibold">Tentang Kami</a></li>
+            <li><a href="index.html#keunggulan" class="hover:text-brand-terracotta transition-colors">Keunggulan Desain</a></li>
+            <li><a href="blog.html" class="hover:text-brand-terracotta transition-colors">Jurnal & Inspirasi</a></li>
+            <li><a href="faq.html" class="hover:text-brand-terracotta transition-colors">FAQ</a></li>
+            <li><a href="kontak.html" class="hover:text-brand-terracotta transition-colors">Kontak</a></li>
+            <li><a href="admin.html" class="text-brand-sand hover:text-brand-terracotta transition-colors flex items-center gap-1.5 pt-1 border-t border-white/10 mt-2 font-medium"><i data-lucide="settings" class="w-3.5 h-3.5"></i> Kelola Produk (Admin)</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Koleksi Produk -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Koleksi Tas</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Luna Sling Bag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Terra Totebag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Atlas Backpack</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Vanya Shoulder Bag</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Kontak & Pembayaran -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Layanan Pelanggan</h4>
+          <p class="text-xs text-white/70 leading-relaxed">
+            WhatsApp: 0856-4156-5175<br>
+            Email: niaamelia0619@gmail.com<br>
+            Metode: QRIS Instant Pay & Transfer<br>
+            Fast Response: 08.00 - 21.00 WIB
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Line -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+        <p>© 2026 Nevora. All rights reserved. Founded by Nia Amelia.</p>
+        <p class="text-[11px] text-white/40">Crafted with elegance for modern active women.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <aside aria-label="WhatsApp Quick Contact" class="fixed bottom-6 right-6 z-40 flex items-center group">
+    <div class="hidden sm:block mr-3 bg-white px-3 py-1.5 rounded-full shadow-card text-xs font-semibold text-brand-charcoal opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none border border-brand-sand">
+      Chat dengan Admin Nevora
+    </div>
+    <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20tertarik%20dengan%20koleksi%20tas%20Nevora." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Hubungi Admin Nevora via WhatsApp"
+       class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-elevated transition-transform transform hover:scale-110 active:scale-95 duration-300">
+      <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+  </aside>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+    if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  </script>
+
+  <!-- Cart & QRIS Checkout Engine -->
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubungi Kami — Kontak Resmi Nevora</title>
+  <meta name="description" content="Hubungi layanan pelanggan resmi Nevora via WhatsApp, email, atau formulir kontak untuk konsultasi tas, pemesanan cepat, dan informasi kemitraan.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%22%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>👜</text></svg>">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#FAF7F2',
+              creamSoft: '#FFFDFB',
+              warmBeige: '#F3EDE4',
+              sand: '#E6DCCF',
+              terracotta: '#C86D51',
+              terracottaDark: '#AC573D',
+              terracottaLight: '#F5E6E1',
+              charcoal: '#242220',
+              charcoalMuted: '#5C5651',
+              charcoalLight: '#8C857E',
+              gold: '#C5A880'
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(74, 58, 48, 0.08)',
+            'card': '0 15px 35px -10px rgba(74, 58, 48, 0.12)',
+            'elevated': '0 25px 50px -12px rgba(74, 58, 48, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-terracottaLight selection:text-brand-terracottaDark">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-charcoal text-brand-creamSoft text-xs tracking-wider uppercase py-2 px-4 text-center font-medium border-b border-brand-charcoal/20">
+    <div class="container mx-auto flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-brand-terracotta animate-pulse"></span>
+      <span>Pusat Layanan Pelanggan Nevora — Fast Response Senin s/d Sabtu 08.00 - 21.00 WIB</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-sand/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Title & Tagline / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.png" alt="Nevora" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');">
+          <div id="logoTextFallback" class="flex flex-col">
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal group-hover:text-brand-terracotta transition-colors">
+              Nevora
+            </span>
+            <span class="text-[10px] sm:text-xs font-medium tracking-[0.25em] text-brand-charcoalLight uppercase">
+              Bags for Your Journey
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Clean & Minimalist) -->
+        <nav class="hidden md:flex items-center space-x-8 lg:space-x-10">
+          <a href="index.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Beranda</a>
+          <a href="koleksi.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Katalog Koleksi</a>
+          <a href="blog.html" class="text-sm font-semibold tracking-wide text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">Jurnal & Inspirasi</a>
+          <a href="kontak.html" class="text-sm font-bold tracking-wide text-brand-terracotta border-b-2 border-brand-terracotta pb-1">Kontak</a>
+        </nav>
+
+        <!-- Header Actions: Cart & Mobile Trigger -->
+        <div class="flex items-center space-x-3">
+          <!-- Cart Button -->
+          <button onclick="window.nevoraCart && window.nevoraCart.openDrawer()" class="relative p-2.5 rounded-full bg-brand-warmBeige text-brand-charcoal hover:text-brand-terracotta hover:bg-brand-sand/50 transition-colors" aria-label="Buka Keranjang">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="cart-badge-count absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-terracotta text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+          </button>
+
+          <!-- Mobile Menu Trigger -->
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="p-2 rounded-lg text-brand-charcoal hover:bg-brand-warmBeige transition-colors md:hidden">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-brand-charcoal/50 backdrop-blur-sm hidden md:hidden transition-opacity">
+      <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-brand-cream p-6 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-6 border-b border-brand-sand">
+            <span class="font-serif text-xl font-bold text-brand-charcoal">Nevora</span>
+            <button id="closeMobileMenuBtn" aria-label="Tutup Menu" class="p-2 text-brand-charcoal hover:text-brand-terracotta">
+              <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+          </div>
+          <div class="mt-8 flex flex-col space-y-5">
+            <a href="index.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Beranda</a>
+            <a href="koleksi.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Katalog Koleksi</a>
+            <a href="blog.html" class="mobile-nav-link text-base font-semibold text-brand-charcoal hover:text-brand-terracotta">Jurnal & Inspirasi</a>
+            <a href="kontak.html" class="mobile-nav-link text-base font-bold text-brand-terracotta">Kontak</a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-brand-sand space-y-3">
+          <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20ingin%20tanya%20seputar%20koleksi%20tas." 
+             target="_blank" 
+             class="flex items-center justify-center gap-2 w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Pesan via WhatsApp</span>
+          </a>
+          <p class="text-[11px] text-center text-brand-charcoalLight">
+            Nevora · Bags for Your Journey · 085641565175
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- BREADCRUMB -->
+      <nav class="flex items-center gap-2 text-xs text-brand-charcoalLight">
+        <a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a>
+        <span>/</span>
+        <span class="text-brand-charcoal font-semibold">Kontak & Bantuan</span>
+      </nav>
+
+      <!-- PAGE TITLE HERO -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-terracotta">✦ Customer Service & Information ✦</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-brand-charcoal leading-tight">
+          Hubungi Nevora
+        </h1>
+        <p class="text-brand-charcoalMuted text-sm sm:text-base leading-relaxed">
+          Jangan ragu untuk menghubungi kami jika Anda membutuhkan bantuan memilih model tas, ketersediaan warna, panduan ukuran laptop, pesanan khusus, maupun informasi kemitraan.
+        </p>
+      </div>
+
+      <!-- 3 DIRECT CHANNELS CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Channel 1: WhatsApp -->
+        <div class="bg-white p-8 rounded-3xl border border-brand-sand shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="message-circle" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full inline-block mb-1">
+                Respon Paling Cepat
+              </span>
+              <h3 class="font-serif text-xl font-bold text-brand-charcoal">WhatsApp Official</h3>
+              <p class="text-xs text-brand-charcoalMuted mt-1">
+                Layanan konsultasi gaya, konfirmasi pesanan, dan bukti bayar QRIS.
+              </p>
+            </div>
+            <div class="pt-2">
+              <p class="text-lg font-bold text-brand-charcoal font-serif">0856-4156-5175</p>
+              <p class="text-[11px] text-brand-charcoalLight">Senin – Sabtu, 08.00 – 21.00 WIB</p>
+            </div>
+          </div>
+
+          <div class="pt-6">
+            <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20ingin%20konsultasi%20mengenai%20tas." 
+               target="_blank" 
+               class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Chat via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Channel 2: Email -->
+        <div class="bg-white p-8 rounded-3xl border border-brand-sand shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="mail" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-terracotta bg-brand-terracottaLight px-2 py-0.5 rounded-full inline-block mb-1">
+                Kerjasama & Bisnis
+              </span>
+              <h3 class="font-serif text-xl font-bold text-brand-charcoal">Email Resmi</h3>
+              <p class="text-xs text-brand-charcoalMuted mt-1">
+                Kemitraan, pengadaan seragam instansi, reseller, dan pesanan jumlah besar.
+              </p>
+            </div>
+            <div class="pt-2">
+              <p class="text-sm font-bold text-brand-charcoal break-all font-mono">niaamelia0619@gmail.com</p>
+              <p class="text-[11px] text-brand-charcoalLight">Balasan dalam waktu maks. 1x24 jam kerja</p>
+            </div>
+          </div>
+
+          <div class="pt-6">
+            <a href="mailto:niaamelia0619@gmail.com" 
+               class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-charcoal hover:bg-brand-terracotta text-white transition-colors shadow-sm">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              <span>Kirim Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Channel 3: Instagram -->
+        <div class="bg-white p-8 rounded-3xl border border-brand-sand shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="instagram" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full inline-block mb-1">
+                Inspirasi OOTD
+              </span>
+              <h3 class="font-serif text-xl font-bold text-brand-charcoal">Instagram Official</h3>
+              <p class="text-xs text-brand-charcoalMuted mt-1">
+                Lihat video detail tas, ulasan pembeli di InstaStory, dan inspirasi padu-padan.
+              </p>
+            </div>
+            <div class="pt-2">
+              <p class="text-lg font-bold text-brand-charcoal font-serif">@niaamlya_</p>
+              <p class="text-[11px] text-brand-charcoalLight">Follow untuk update restock tas terbaru</p>
+            </div>
+          </div>
+
+          <div class="pt-6">
+            <a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-pink-600 to-amber-600 text-white transition-opacity hover:opacity-90 shadow-sm">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Kunjungi Instagram</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VIDEO MARKETING TAS NEVORA SECTION -->
+      <section aria-labelledby="videoMarketingHeading" class="bg-white p-6 sm:p-10 rounded-3xl border border-brand-sand shadow-card space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-sand/60 pb-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-terracotta">
+              <i data-lucide="film" class="w-4 h-4"></i>
+              <span>Video Marketing Resmi</span>
+            </span>
+            <h2 id="videoMarketingHeading" class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal">
+              Showcase Koleksi & Kualitas Tas Nevora
+            </h2>
+            <p class="text-xs sm:text-sm text-brand-charcoalMuted max-w-2xl">
+              Saksikan tayangan singkat mengenai detail material premium vegan leather, kapasitas kompartemen, serta padu-padan keenam koleksi unggulan Nevora.
+            </p>
+          </div>
+          <a href="koleksi.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-warmBeige text-brand-charcoal hover:bg-brand-terracotta hover:text-white transition-colors shrink-0">
+            <span>Lihat 6 Koleksi</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: 16:9 Marketing Video Player (8 cols) -->
+          <div class="lg:col-span-8">
+            <div id="marketingVideoWrapper" class="relative aspect-video rounded-2xl overflow-hidden bg-brand-charcoal shadow-elevated border border-brand-sand/80 group">
+              <!-- Native MP4 Player (otomatis aktif jika file video/nevora-marketing.mp4 tersedia) -->
+              <video id="customMarketingVideo" controls playsinline class="w-full h-full object-cover hidden">
+                <source src="video/nevora-marketing.mp4" type="video/mp4">
+              </video>
+
+              <!-- Built-in Brand Film Reel Canvas Player -->
+              <canvas id="nevoraReelCanvas" width="1280" height="720" class="w-full h-full object-cover block cursor-pointer" onclick="toggleReelPlay()"></canvas>
+
+              <!-- Center Play Overlay (shown when paused) -->
+              <button id="centerPlayOverlay" type="button" onclick="toggleReelPlay()" aria-label="Putar Video Marketing"
+                      class="hidden absolute inset-0 m-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-terracotta/95 hover:bg-brand-terracotta text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-110">
+                <i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current"></i>
+              </button>
+
+              <!-- Top Video Badge -->
+              <div class="absolute top-4 left-4 flex items-center gap-2 pointer-events-none">
+                <span class="px-3 py-1 rounded-full bg-brand-charcoal/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5 border border-white/15">
+                  <span class="w-2 h-2 rounded-full bg-brand-terracotta animate-pulse"></span>
+                  <span>Brand Film · Nevora 2026</span>
+                </span>
+              </div>
+
+              <!-- Bottom Video Controls Bar -->
+              <div id="reelControlsBar" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent pt-10 pb-3 px-4 space-y-2">
+                <!-- Scrubber Bar -->
+                <div id="reelProgressTrack" onclick="seekReel(event)" class="w-full h-1.5 bg-white/25 rounded-full cursor-pointer overflow-hidden hover:h-2 transition-all">
+                  <div id="reelProgressFill" class="h-full bg-brand-terracotta rounded-full w-0 transition-none"></div>
+                </div>
+
+                <div class="flex items-center justify-between text-white text-xs">
+                  <div class="flex items-center gap-3">
+                    <button id="reelPlayBtn" type="button" onclick="toggleReelPlay()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" aria-label="Putar atau Jeda">
+                      <i id="reelPlayIcon" data-lucide="pause" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="restartReel()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" aria-label="Putar Ulang">
+                      <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                    <span id="reelTimeLabel" class="font-mono text-[11px] text-white/90">00:00 / 00:30</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <span id="reelSceneCaption" class="hidden sm:inline-block text-[11px] text-brand-sand font-medium">Scene 1: Brand Story</span>
+                    <button type="button" onclick="toggleReelFullscreen()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" aria-label="Layar Penuh">
+                      <i data-lucide="maximize" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Chapters & Marketing Highlights (4 cols) -->
+          <div class="lg:col-span-4 space-y-5">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-brand-charcoal">Segmen Video Koleksi</h3>
+              <p class="text-xs text-brand-charcoalMuted mt-1">Klik segmen di bawah untuk langsung melihat cuplikan produk di video:</p>
+            </div>
+
+            <div class="space-y-2.5" id="reelChapterList">
+              <button type="button" onclick="jumpToReelScene(0)" data-scene="0" class="reel-chapter-btn w-full text-left p-3 rounded-xl border border-brand-terracotta bg-brand-terracottaLight/50 transition-all flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-terracotta block">00:00 · Intro</span>
+                  <span class="text-xs font-bold text-brand-charcoal">Filosofi & Craftsmanship Nevora</span>
+                </div>
+                <i data-lucide="play-circle" class="w-4 h-4 text-brand-terracotta shrink-0"></i>
+              </button>
+
+              <button type="button" onclick="jumpToReelScene(1)" data-scene="1" class="reel-chapter-btn w-full text-left p-3 rounded-xl border border-brand-sand bg-brand-creamSoft hover:bg-brand-warmBeige transition-all flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-charcoalLight block">00:05 · Best Seller</span>
+                  <span class="text-xs font-bold text-brand-charcoal">Nevora Luna & Terra Totebag</span>
+                </div>
+                <i data-lucide="play-circle" class="w-4 h-4 text-brand-charcoalMuted shrink-0"></i>
+              </button>
+
+              <button type="button" onclick="jumpToReelScene(2)" data-scene="2" class="reel-chapter-btn w-full text-left p-3 rounded-xl border border-brand-sand bg-brand-creamSoft hover:bg-brand-warmBeige transition-all flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-charcoalLight block">00:12 · Kerja & Formal</span>
+                  <span class="text-xs font-bold text-brand-charcoal">Atlas Backpack & Vanya Shoulder</span>
+                </div>
+                <i data-lucide="play-circle" class="w-4 h-4 text-brand-charcoalMuted shrink-0"></i>
+              </button>
+
+              <button type="button" onclick="jumpToReelScene(3)" data-scene="3" class="reel-chapter-btn w-full text-left p-3 rounded-xl border border-brand-sand bg-brand-creamSoft hover:bg-brand-warmBeige transition-all flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-charcoalLight block">00:19 · Koleksi Baru</span>
+                  <span class="text-xs font-bold text-brand-charcoal">Sienna Wallet & Clara Handbag</span>
+                </div>
+                <i data-lucide="play-circle" class="w-4 h-4 text-brand-charcoalMuted shrink-0"></i>
+              </button>
+
+              <button type="button" onclick="jumpToReelScene(4)" data-scene="4" class="reel-chapter-btn w-full text-left p-3 rounded-xl border border-brand-sand bg-brand-creamSoft hover:bg-brand-warmBeige transition-all flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-charcoalLight block">00:25 · Pemesanan</span>
+                  <span class="text-xs font-bold text-brand-charcoal">Bayar QRIS Instan & Garansi 2x24 Jam</span>
+                </div>
+                <i data-lucide="play-circle" class="w-4 h-4 text-brand-charcoalMuted shrink-0"></i>
+              </button>
+            </div>
+
+            <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20baru%20saja%20menonton%20video%20koleksi%20Nevora%20dan%20ingin%20konsultasi." 
+               target="_blank" 
+               class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-brand-terracotta transition-colors shadow-sm">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Konsultasi Produk Sekarang</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARA PEMESANAN TAS STEP-BY-STEP -->
+      <div class="bg-white p-8 sm:p-12 rounded-3xl border border-brand-sand shadow-soft">
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">✦ Panduan Mudah ✦</span>
+          <h2 class="font-serif text-3xl font-bold text-brand-charcoal">
+            Cara Pemesanan Tas di Nevora
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-charcoalMuted">
+            Kami merancang alur belanja yang transparan, aman, dan mudah dipahami:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          
+          <!-- Step 1 -->
+          <div class="p-6 rounded-2xl bg-brand-creamSoft border border-brand-sand flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-full bg-brand-terracotta text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">
+                1
+              </div>
+              <h4 class="font-serif text-base font-bold text-brand-charcoal">Pilih Koleksi Tas</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Jelajahi halaman katalog, pilih model tas yang Anda sukai (sling bag, totebag, backpack, shoulder bag) serta varian warna yang diinginkan.
+              </p>
+            </div>
+            <a href="koleksi.html" class="text-xs font-bold text-brand-terracotta hover:underline flex items-center gap-1">
+              <span>Buka Katalog</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="p-6 rounded-2xl bg-brand-creamSoft border border-brand-sand flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-full bg-brand-terracotta text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">
+                2
+              </div>
+              <h4 class="font-serif text-base font-bold text-brand-charcoal">Masukkan Keranjang</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Klik tombol <strong>"+ Tambah ke Keranjang"</strong> untuk memesan lebih dari satu tas, lalu klik tombol <em>Lanjut ke Pembayaran</em>.
+              </p>
+            </div>
+            <span class="text-xs text-brand-charcoalLight">Sistem Otomatis</span>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="p-6 rounded-2xl bg-brand-creamSoft border border-brand-sand flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-full bg-brand-terracotta text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">
+                3
+              </div>
+              <h4 class="font-serif text-base font-bold text-brand-charcoal">Bayar Instan QRIS</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Pilih metode pembayaran <strong>QRIS</strong>, scan kode QR yang tampil menggunakan m-Banking (BCA, Mandiri) atau e-Wallet (GoPay, OVO, Dana).
+              </p>
+            </div>
+            <span class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Aman & Terverifikasi
+            </span>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="p-6 rounded-2xl bg-brand-creamSoft border border-brand-sand flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-full bg-brand-terracotta text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">
+                4
+              </div>
+              <h4 class="font-serif text-base font-bold text-brand-charcoal">Terima Resi & Paket</h4>
+              <p class="text-xs text-brand-charcoalMuted leading-relaxed">
+                Klik <em>Konfirmasi via WhatsApp</em>. Admin kami akan langsung memproses nomor resi pengiriman ke alamat tujuan Anda.
+              </p>
+            </div>
+            <span class="text-xs text-brand-charcoalLight">Pengiriman 1-3 Hari</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MAIN SPLIT: CONTACT FORM & STORE INFO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left: Operational Info & Guarantees (5 Cols) -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta block mb-2">Informasi Layanan</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal leading-snug">
+              Komitmen Kualitas & Pengiriman Nevora
+            </h3>
+            <p class="text-xs sm:text-sm text-brand-charcoalMuted leading-relaxed mt-2">
+              Kami memastikan setiap paket tas dikemas menggunakan dust bag eksklusif dan kardus pelindung ganda agar sampai dengan sempurna di tangan Anda.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            
+            <div class="p-5 rounded-2xl bg-white border border-brand-sand flex items-start gap-4 shadow-soft">
+              <div class="w-10 h-10 rounded-xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center shrink-0">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-serif text-sm font-bold text-brand-charcoal">Ekspedisi Pengiriman Terpercaya</h4>
+                <p class="text-xs text-brand-charcoalMuted mt-0.5">
+                  Bekerja sama dengan J&T Express, JNE Regular/YES, dan SiCepat untuk pengiriman cepat ke seluruh pelosok Indonesia.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-brand-sand flex items-start gap-4 shadow-soft">
+              <div class="w-10 h-10 rounded-xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center shrink-0">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-serif text-sm font-bold text-brand-charcoal">Garansi Penukaran 2x24 Jam</h4>
+                <p class="text-xs text-brand-charcoalMuted mt-0.5">
+                  Jika tas yang diterima mengalami cacat jahitan atau ritsleting bermasalah, kami ganti dengan produk baru tanpa biaya tambahan.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-brand-sand flex items-start gap-4 shadow-soft">
+              <div class="w-10 h-10 rounded-xl bg-brand-warmBeige text-brand-terracotta flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-serif text-sm font-bold text-brand-charcoal">Pengiriman Hari yang Sama</h4>
+                <p class="text-xs text-brand-charcoalMuted mt-0.5">
+                  Pesanan yang terkonfirmasi pembayarannya sebelum pukul 15.00 WIB dikirim pada hari yang sama.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Founder Note Box -->
+          <div class="p-6 rounded-2xl bg-brand-warmBeige border border-brand-sand">
+            <p class="font-serif italic text-xs text-brand-charcoal leading-relaxed">
+              "Bagi kami, setiap pertanyaan dan pesan dari Anda adalah kehormatan tersendiri. Kami dengan senang hati melayani konsultasi pemilihan tas yang paling sesuai untuk keseharian Anda."
+            </p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-terracotta mt-3">
+              — Nia Amelia, Founder Nevora
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Inquiry Form (7 Cols) -->
+        <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-brand-sand shadow-card space-y-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-terracotta block">Formulir Pesan Interaktif</span>
+            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mt-1">Kirimkan Pertanyaan Anda</h3>
+            <p class="text-xs text-brand-charcoalMuted mt-1">
+              Data yang Anda masukkan akan langsung diformat rapi dan diteruskan ke WhatsApp resmi kami.
+            </p>
+          </div>
+
+          <form id="contactPageForm" onsubmit="handleContactPageSubmit(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
+                  Nama Lengkap Anda *
+                </label>
+                <input type="text" id="contactName" required placeholder="Contoh: Nadia Safira" 
+                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
+                  Nomor WhatsApp Aktif *
+                </label>
+                <input type="tel" id="contactPhone" required placeholder="Contoh: 081234567890" 
+                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
+                  Alamat Email (Opsional)
+                </label>
+                <input type="email" id="contactEmail" placeholder="nama@email.com" 
+                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
+                  Topik Pertanyaan *
+                </label>
+                <select id="contactTopic" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+                  <option value="Konsultasi Model & Ukuran Tas">Konsultasi Model & Ukuran Tas</option>
+                  <option value="Cek Ketersediaan Stok & Warna">Cek Ketersediaan Stok & Warna</option>
+                  <option value="Konfirmasi Bukti Pembayaran QRIS">Konfirmasi Bukti Pembayaran QRIS</option>
+                  <option value="Kemitraan, Reseller & Pesanan Custom">Kemitraan, Reseller & Pesanan Custom</option>
+                  <option value="Klaim Garansi & Keluhan Produk">Klaim Garansi & Keluhan Produk</option>
+                  <option value="Lainnya">Pertanyaan Lainnya</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
+                Koleksi Tas yang Diminati
+              </label>
+              <select id="contactProduct" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+                <option value="Nevora Luna Sling Bag (Rp 175.000)">Nevora Luna Sling Bag (Rp 175.000)</option>
+                <option value="Nevora Terra Totebag (Rp 195.000)">Nevora Terra Totebag (Rp 195.000)</option>
+                <option value="Nevora Atlas Backpack (Rp 285.000)">Nevora Atlas Backpack (Rp 285.000)</option>
+                <option value="Nevora Vanya Shoulder Bag (Rp 210.000)">Nevora Vanya Shoulder Bag (Rp 210.000)</option>
+                <option value="Nevora Sienna Wallet (Rp 125.000)">Nevora Sienna Wallet (Rp 125.000)</option>
+                <option value="Nevora Clara Handbag (Rp 235.000)">Nevora Clara Handbag (Rp 235.000)</option>
+                <option value="Tertarik Lebih dari 1 Model / Koleksi Keseluruhan">Tertarik Lebih dari 1 Model / Koleksi Keseluruhan</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
+                Pesan atau Pertanyaan Anda *
+              </label>
+              <textarea id="contactMessage" rows="4" required 
+                        placeholder="Tuliskan pertanyaan detail Anda di sini, misalnya: Apakah totebag terra muat laptop Asus 14 inch? Atau tanyakan alamat kota pengiriman Anda..." 
+                        class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-all duration-300 shadow-card flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Kirimkan Pesan Langsung ke WhatsApp</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-charcoal text-brand-creamSoft pt-16 pb-12 border-t border-brand-charcoal/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="block">
+            <span class="font-serif text-2xl font-bold tracking-tight text-white">Nevora</span>
+            <span class="text-[10px] font-medium tracking-[0.25em] text-brand-sand block uppercase mt-0.5">Bags for Your Journey</span>
+          </a>
+          <p class="text-xs text-white/70 leading-relaxed max-w-sm">
+            Koleksi tas eksklusif mulai dari sling bags, backpacks, hingga tote bags yang dirancang untuk menemani mobilitas harian wanita modern dengan keanggunan abadi.
+          </p>
+          <div class="pt-2 flex items-center space-x-4">
+            <a href="https://wa.me/6285641565175" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.instagram.com/niaamlya_?rpxt=d3RnNTVydzc4NmNm&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:niaamelia0619@gmail.com" aria-label="Email" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-terracotta transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 3: Navigasi Cepat -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Navigasi</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="index.html" class="hover:text-brand-terracotta transition-colors">Beranda</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Katalog Tas</a></li>
+            <li><a href="tentang.html" class="hover:text-brand-terracotta transition-colors">Tentang Kami</a></li>
+            <li><a href="index.html#keunggulan" class="hover:text-brand-terracotta transition-colors">Keunggulan Desain</a></li>
+            <li><a href="blog.html" class="hover:text-brand-terracotta transition-colors">Jurnal & Inspirasi</a></li>
+            <li><a href="faq.html" class="hover:text-brand-terracotta transition-colors">FAQ</a></li>
+            <li><a href="kontak.html" class="text-brand-terracotta font-semibold">Kontak</a></li>
+            <li><a href="admin.html" class="text-brand-sand hover:text-brand-terracotta transition-colors flex items-center gap-1.5 pt-1 border-t border-white/10 mt-2 font-medium"><i data-lucide="settings" class="w-3.5 h-3.5"></i> Kelola Produk (Admin)</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Koleksi Produk -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Koleksi Tas</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Luna Sling Bag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Terra Totebag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Atlas Backpack</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Vanya Shoulder Bag</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Sienna Wallet</a></li>
+            <li><a href="koleksi.html" class="hover:text-brand-terracotta transition-colors">Nevora Clara Handbag</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Kontak & Pembayaran -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Layanan Pelanggan</h4>
+          <p class="text-xs text-white/70 leading-relaxed">
+            WhatsApp: 0856-4156-5175<br>
+            Email: niaamelia0619@gmail.com<br>
+            Metode: QRIS Instant Pay & Transfer<br>
+            Fast Response: 08.00 - 21.00 WIB
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Line -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+        <p>© 2026 Nevora. All rights reserved.</p>
+        <p class="text-[11px] text-white/40">Crafted with elegance for modern active women.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <aside aria-label="WhatsApp Quick Contact" class="fixed bottom-6 right-6 z-40 flex items-center group">
+    <div class="hidden sm:block mr-3 bg-white px-3 py-1.5 rounded-full shadow-card text-xs font-semibold text-brand-charcoal opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none border border-brand-sand">
+      Chat dengan Admin Nevora
+    </div>
+    <a href="https://wa.me/6285641565175?text=Halo%20Admin%20Nevora%2C%20saya%20tertarik%20dengan%20koleksi%20tas%20Nevora." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Hubungi Admin Nevora via WhatsApp"
+       class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-elevated transition-transform transform hover:scale-110 active:scale-95 duration-300">
+      <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+  </aside>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+    if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+    // Handle Form to WhatsApp
+    function handleContactPageSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const phone = document.getElementById('contactPhone').value.trim();
+      const email = document.getElementById('contactEmail').value.trim() || '-';
+      const topic = document.getElementById('contactTopic').value;
+      const product = document.getElementById('contactProduct').value;
+      const message = document.getElementById('contactMessage').value.trim();
+
+      const waText = 
+        `*PESAN HUBUNGI KAMI — NEVORA*\n` +
+        `─────────────────────────\n` +
+        `• *Nama Lengkap:* ${name}\n` +
+        `• *No. WhatsApp:* ${phone}\n` +
+        `• *Email:* ${email}\n` +
+        `• *Topik:* ${topic}\n` +
+        `• *Produk Terkait:* ${product}\n\n` +
+        `*ISI PESAN / PERTANYAAN:*\n${message}\n` +
+        `─────────────────────────\n` +
+        `Halo Admin Nevora, mohon bantuannya untuk pertanyaan di atas. Terima kasih!`;
+
+      const waUrl = `https://wa.me/6285641565175?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // ==========================================
+    // MARKETING VIDEO PLAYER ENGINE (30s Reel)
+    // ==========================================
+    (function initMarketingReel() {
+      const canvas = document.getElementById('nevoraReelCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const customVideo = document.getElementById('customMarketingVideo');
+      if (customVideo) {
+        customVideo.addEventListener('loadedmetadata', () => {
+          customVideo.classList.remove('hidden');
+          canvas.classList.add('hidden');
+          document.getElementById('reelControlsBar').classList.add('hidden');
+          document.getElementById('centerPlayOverlay').classList.add('hidden');
+          isPlaying = false;
+        });
+      }
+
+      const TOTAL_DURATION = 30.0; // seconds
+      const SCENES = [
+        {
+          start: 0, end: 5,
+          tag: 'NEVORA · 2026',
+          title: 'Bags for Your Journey',
+          subtitle: 'Keanggunan abadi & kepraktisan harian untuk wanita aktif modern',
+          badge: 'Premium Vegan Leather · Gold Hardware',
+          imgSrc: 'images/terra-tote.jpg',
+          caption: 'Scene 1: Filosofi Nevora'
+        },
+        {
+          start: 5, end: 12,
+          tag: 'BEST SELLER & DAILY ESSENTIAL',
+          title: 'Luna Sling & Terra Totebag',
+          subtitle: 'Dari hangout kasual hingga laptop kerja 14" dalam balutan desain chic',
+          badge: 'Mulai Rp 175.000 · Kompartemen Rapi',
+          imgSrc: 'images/terra-tote.jpg',
+          altImgSrc: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80',
+          caption: 'Scene 2: Luna & Terra Series'
+        },
+        {
+          start: 12, end: 19,
+          tag: 'CAREER & FORMAL COLLECTION',
+          title: 'Atlas Backpack & Vanya Bag',
+          subtitle: 'Water-repellent untuk mobilitas tinggi & siluet anggun untuk acara formal',
+          badge: 'Mulai Rp 210.000 · Jahitan Ganda Presisi',
+          imgSrc: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+          altImgSrc: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80',
+          caption: 'Scene 3: Atlas & Vanya Series'
+        },
+        {
+          start: 19, end: 25,
+          tag: 'KOLEKSI TERBARU · 2026',
+          title: 'Sienna Wallet & Clara Handbag',
+          subtitle: 'Dompet 8-slot ringkas & top-handle handbag terstruktur yang memesona',
+          badge: 'Rp 125.000 & Rp 235.000 · Stok Tersedia',
+          imgSrc: 'images/clara-handbag.jpg',
+          altImgSrc: 'images/sienna-wallet.jpg',
+          caption: 'Scene 4: Sienna & Clara New Arrivals'
+        },
+        {
+          start: 25, end: 30,
+          tag: 'BELANJA AMAN & MUDAH',
+          title: 'Bayar Instan QRIS & Garansi',
+          subtitle: 'Pesan cepat via keranjang website atau konsultasi gaya di WhatsApp',
+          badge: 'Garansi Penukaran 2x24 Jam · 0856-4156-5175',
+          imgSrc: 'images/sienna-wallet.jpg',
+          caption: 'Scene 5: QRIS & Garansi'
+        }
+      ];
+
+      // Preload images safely
+      const imgCache = {};
+      function getImg(src) {
+        if (!src) return null;
+        if (!imgCache[src]) {
+          const img = new Image();
+          img.loaded = false;
+          img.failed = false;
+          img.onload = () => { img.loaded = true; };
+          img.onerror = () => { img.failed = true; };
+          img.src = src;
+          imgCache[src] = img;
+        }
+        return imgCache[src];
+      }
+      SCENES.forEach(s => { getImg(s.imgSrc); if (s.altImgSrc) getImg(s.altImgSrc); });
+
+      let reelTime = 0;
+      let isPlaying = true;
+      let lastFrameTs = null;
+
+      function formatSec(sec) {
+        const s = Math.floor(sec % 60);
+        return `00:${String(s).padStart(2, '0')}`;
+      }
+
+      function drawRoundedImage(img, x, y, w, h, radius, zoom = 1.0) {
+        if (!img || !img.loaded || img.failed) return false;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.clip();
+
+        const aspectImg = img.width / img.height;
+        const aspectBox = w / h;
+        let dw, dh;
+        if (aspectImg > aspectBox) {
+          dh = h * zoom;
+          dw = dh * aspectImg;
+        } else {
+          dw = w * zoom;
+          dh = dw / aspectImg;
+        }
+        const dx = x + (w - dw) / 2;
+        const dy = y + (h - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.restore();
+        return true;
+      }
+
+      function renderFrame() {
+        const W = canvas.width;
+        const H = canvas.height;
+
+        const sceneIdx = Math.min(
+          SCENES.length - 1,
+          Math.max(0, SCENES.findIndex(s => reelTime >= s.start && reelTime < s.end))
+        );
+        const scene = SCENES[sceneIdx] || SCENES[0];
+        const progressInScene = Math.min(1, Math.max(0, (reelTime - scene.start) / (scene.end - scene.start)));
+        const fade = progressInScene < 0.12
+          ? progressInScene / 0.12
+          : (progressInScene > 0.9 ? (1 - progressInScene) / 0.1 : 1);
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#242220');
+        grad.addColorStop(0.55, '#332C28');
+        grad.addColorStop(1, '#1B1917');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle terracotta ambient glow
+        const glow = ctx.createRadialGradient(W * 0.72, H * 0.45, 30, W * 0.72, H * 0.45, 420);
+        glow.addColorStop(0, 'rgba(200, 109, 81, 0.28)');
+        glow.addColorStop(1, 'rgba(200, 109, 81, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.15, fade);
+
+        // Right Showcase Visual Card(s)
+        const zoom = 1.0 + progressInScene * 0.08;
+        const mainImg = getImg(scene.imgSrc);
+        const altImg = getImg(scene.altImgSrc);
+
+        if (altImg && altImg.loaded && !altImg.failed) {
+          // Dual split showcase
+          ctx.fillStyle = 'rgba(250, 247, 242, 0.08)';
+          ctx.beginPath();
+          ctx.roundRect(700, 90, 260, 380, 24);
+          ctx.fill();
+          drawRoundedImage(mainImg, 706, 96, 248, 368, 20, zoom);
+
+          ctx.fillStyle = 'rgba(250, 247, 242, 0.08)';
+          ctx.beginPath();
+          ctx.roundRect(940, 190, 270, 390, 24);
+          ctx.fill();
+          drawRoundedImage(altImg, 946, 196, 258, 378, 20, 1.08 - progressInScene * 0.06);
+        } else {
+          // Single hero frame
+          ctx.fillStyle = 'rgba(250, 247, 242, 0.08)';
+          ctx.beginPath();
+          ctx.roundRect(730, 85, 470, 490, 28);
+          ctx.fill();
+          const drawn = drawRoundedImage(mainImg, 738, 93, 454, 474, 24, zoom);
+          if (!drawn) {
+            ctx.fillStyle = '#3C3430';
+            ctx.beginPath();
+            ctx.roundRect(738, 93, 454, 474, 24);
+            ctx.fill();
+            ctx.fillStyle = '#E6DCCF';
+            ctx.font = 'bold 28px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('NEVORA COLLECTION', 965, 330);
+            ctx.textAlign = 'left';
+          }
+        }
+
+        // Left Editorial Copy
+        const slideY = (1 - Math.min(1, progressInScene / 0.25)) * 18;
+        ctx.fillStyle = '#C86D51';
+        ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(scene.tag, 72, 195 + slideY);
+
+        ctx.fillStyle = '#FAF7F2';
+        ctx.font = 'bold 54px Georgia, serif';
+        // Wrap title cleanly if needed
+        const words = scene.title.split(' ');
+        let line1 = '', line2 = '';
+        for (const w of words) {
+          if ((line1 + ' ' + w).trim().length <= 18) line1 = (line1 + ' ' + w).trim();
+          else line2 = (line2 + ' ' + w).trim();
+        }
+        ctx.fillText(line1, 72, 265 + slideY);
+        if (line2) ctx.fillText(line2, 72, 330 + slideY);
+
+        const subY = line2 ? 385 : 330;
+        ctx.fillStyle = 'rgba(250, 247, 242, 0.82)';
+        ctx.font = '22px "Plus Jakarta Sans", sans-serif';
+        // Simple 2-line wrap for subtitle
+        const subWords = scene.subtitle.split(' ');
+        let s1 = '', s2 = '';
+        for (const w of subWords) {
+          if ((s1 + ' ' + w).trim().length <= 44) s1 = (s1 + ' ' + w).trim();
+          else s2 = (s2 + ' ' + w).trim();
+        }
+        ctx.fillText(s1, 72, subY + slideY);
+        if (s2) ctx.fillText(s2, 72, subY + 34 + slideY);
+
+        // Pill badge
+        const pillY = subY + (s2 ? 80 : 50) + slideY;
+        ctx.fillStyle = 'rgba(200, 109, 81, 0.22)';
+        ctx.strokeStyle = 'rgba(200, 109, 81, 0.7)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(72, pillY, 470, 44, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#F5E6E1';
+        ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(scene.badge, 94, pillY + 28);
+
+        ctx.restore();
+
+        // Update UI controls
+        const fill = document.getElementById('reelProgressFill');
+        const timeEl = document.getElementById('reelTimeLabel');
+        const capEl = document.getElementById('reelSceneCaption');
+        if (fill) fill.style.width = `${(reelTime / TOTAL_DURATION) * 100}%`;
+        if (timeEl) timeEl.innerText = `${formatSec(reelTime)} / 00:30`;
+        if (capEl) capEl.innerText = scene.caption;
+
+        document.querySelectorAll('.reel-chapter-btn').forEach(btn => {
+          const idx = Number(btn.getAttribute('data-scene'));
+          if (idx === sceneIdx) {
+            btn.classList.add('border-brand-terracotta', 'bg-brand-terracottaLight/50');
+            btn.classList.remove('border-brand-sand', 'bg-brand-creamSoft');
+          } else {
+            btn.classList.remove('border-brand-terracotta', 'bg-brand-terracottaLight/50');
+            btn.classList.add('border-brand-sand', 'bg-brand-creamSoft');
+          }
+        });
+      }
+
+      function tick(ts) {
+        if (lastFrameTs !== null && isPlaying) {
+          const dt = Math.min(0.1, (ts - lastFrameTs) / 1000);
+          reelTime += dt;
+          if (reelTime >= TOTAL_DURATION) reelTime = 0;
+        }
+        lastFrameTs = ts;
+        renderFrame();
+        requestAnimationFrame(tick);
+      }
+
+      window.toggleReelPlay = function() {
+        isPlaying = !isPlaying;
+        const overlay = document.getElementById('centerPlayOverlay');
+        const btn = document.getElementById('reelPlayBtn');
+        if (overlay) overlay.classList.toggle('hidden', isPlaying);
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-4 h-4"></i>`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+      };
+
+      window.restartReel = function() {
+        reelTime = 0;
+        if (!isPlaying) window.toggleReelPlay();
+      };
+
+      window.jumpToReelScene = function(idx) {
+        if (!SCENES[idx]) return;
+        reelTime = SCENES[idx].start + 0.05;
+        if (!isPlaying) window.toggleReelPlay();
+        renderFrame();
+      };
+
+      window.seekReel = function(e) {
+        const track = document.getElementById('reelProgressTrack');
+        if (!track) return;
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        reelTime = ratio * TOTAL_DURATION;
+        renderFrame();
+      };
+
+      window.toggleReelFullscreen = function() {
+        const wrapper = document.getElementById('marketingVideoWrapper');
+        if (!wrapper) return;
+        if (!document.fullscreenElement) {
+          wrapper.requestFullscreen && wrapper.requestFullscreen();
+        } else {
+          document.exitFullscreen && document.exitFullscreen();
+        }
+      };
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+  <!-- Cart & QRIS Checkout Engine -->
+  <script src="cart.js"></script>
+</body>
+</html>
