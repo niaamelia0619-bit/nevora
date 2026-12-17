@@ -155,8 +155,15 @@ class NevoraCart {
 
     this.saveCart();
     this.render();
-    this.openDrawer();
-    this.showToast(`Berhasil menambahkan ${product.name} ke keranjang!`);
+    this.pulseCartBadge();
+    this.showToast(`${product.name} (${selectedColor}) sudah masuk ke keranjang!`);
+  }
+
+  pulseCartBadge() {
+    document.querySelectorAll('.cart-badge-count').forEach(el => {
+      el.classList.add('scale-125', 'transition-transform', 'duration-200');
+      setTimeout(() => el.classList.remove('scale-125'), 250);
+    });
   }
 
   updateQty(productId, color, delta) {
@@ -208,138 +215,138 @@ class NevoraCart {
     root.id = 'nevoraCartRoot';
     root.innerHTML = `
       <!-- CART SLIDE-OVER DRAWER -->
-      <div id="cartBackdrop" class="fixed inset-0 bg-brand-charcoal/60 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
+      <div id="cartBackdrop" class="fixed inset-0 bg-brand-charcoal/55 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
       
-      <div id="cartDrawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-brand-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+      <div id="cartDrawer" class="fixed inset-y-0 right-0 max-w-sm w-full bg-brand-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
         
         <!-- Drawer Header -->
-        <div class="p-6 border-b border-brand-sand flex items-center justify-between bg-white">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-brand-warmBeige flex items-center justify-center text-brand-terracotta">
-              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <div class="px-5 py-4 border-b border-brand-sand flex items-center justify-between bg-white">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-brand-warmBeige flex items-center justify-center text-brand-terracotta">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
             </div>
             <div>
-              <h3 class="font-serif text-lg font-bold text-brand-charcoal">Keranjang Belanja</h3>
-              <p id="drawerItemCount" class="text-xs text-brand-charcoalLight">0 barang</p>
+              <h3 class="font-serif text-base font-bold text-brand-charcoal leading-tight">Keranjang</h3>
+              <p id="drawerItemCount" class="text-[11px] text-brand-charcoalLight">0 barang</p>
             </div>
           </div>
-          <button id="closeCartBtn" class="p-2 text-brand-charcoal hover:text-brand-terracotta rounded-full hover:bg-brand-warmBeige transition-colors" aria-label="Tutup Keranjang">
-            <i data-lucide="x" class="w-6 h-6"></i>
+          <button id="closeCartBtn" class="p-1.5 text-brand-charcoal hover:text-brand-terracotta rounded-full hover:bg-brand-warmBeige transition-colors" aria-label="Tutup Keranjang">
+            <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
 
         <!-- Drawer Body: Items List -->
-        <div id="cartItemsList" class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div id="cartItemsList" class="p-4 overflow-y-auto flex-1 space-y-2.5">
           <!-- Dynamically populated -->
         </div>
 
         <!-- Drawer Footer -->
-        <div class="p-6 border-t border-brand-sand bg-white space-y-4">
+        <div class="px-5 py-4 border-t border-brand-sand bg-white space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-semibold text-brand-charcoalMuted">Total Tagihan</span>
-            <span id="drawerTotalPrice" class="font-serif text-xl font-bold text-brand-charcoal">Rp 0</span>
+            <span class="text-xs font-semibold text-brand-charcoalMuted">Total Tagihan</span>
+            <span id="drawerTotalPrice" class="font-serif text-lg font-bold text-brand-charcoal">Rp 0</span>
           </div>
-          <div class="space-y-2">
-            <button id="proceedCheckoutBtn" class="w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-colors shadow-card flex items-center justify-center gap-2">
+          <div class="space-y-1.5">
+            <button id="proceedCheckoutBtn" class="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-colors shadow-sm flex items-center justify-center gap-2">
               <i data-lucide="credit-card" class="w-4 h-4"></i>
-              <span>Lanjut ke Pembayaran & QRIS</span>
+              <span>Checkout & Bayar</span>
             </button>
-            <button id="continueShoppingBtn" class="w-full py-2.5 rounded-xl text-xs font-semibold text-brand-charcoalMuted hover:text-brand-terracotta transition-colors">
-              Lanjut Belanja Tas Lainnya
+            <button id="continueShoppingBtn" class="w-full py-1.5 rounded-lg text-[11px] font-semibold text-brand-charcoalLight hover:text-brand-terracotta transition-colors">
+              Lanjut Belanja
             </button>
           </div>
         </div>
 
       </div>
 
-      <!-- CHECKOUT MODAL -->
-      <div id="checkoutModal" class="fixed inset-0 z-50 bg-brand-charcoal/70 backdrop-blur-md hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl border border-brand-sand">
+      <!-- CHECKOUT MODAL (Compact & Minimalist) -->
+      <div id="checkoutModal" class="fixed inset-0 z-50 bg-brand-charcoal/65 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 relative shadow-2xl border border-brand-sand/80">
           
-          <button id="closeCheckoutBtn" class="absolute top-6 right-6 p-2 rounded-full text-brand-charcoal hover:bg-brand-warmBeige transition-colors" aria-label="Tutup Checkout">
-            <i data-lucide="x" class="w-6 h-6"></i>
+          <button id="closeCheckoutBtn" class="absolute top-4 right-4 p-1.5 rounded-full text-brand-charcoalLight hover:text-brand-charcoal hover:bg-brand-warmBeige transition-colors" aria-label="Tutup Checkout">
+            <i data-lucide="x" class="w-5 h-5"></i>
           </button>
 
-          <div class="mb-6">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-terracotta block">Formulir Pesanan Cepat</span>
-            <h3 class="font-serif text-2xl font-bold text-brand-charcoal">Selesaikan Pembelian</h3>
-            <p class="text-xs text-brand-charcoalMuted mt-1">Lengkapi data penerima di bawah ini untuk proses pengiriman.</p>
+          <div class="mb-4 pr-8">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-terracotta block">Konfirmasi Pesanan</span>
+            <h3 class="font-serif text-xl font-bold text-brand-charcoal leading-snug">Data Pengiriman & Bayar</h3>
           </div>
 
           <!-- Order Summary Mini Box -->
-          <div class="p-4 rounded-2xl bg-brand-warmBeige/60 border border-brand-sand mb-6">
-            <div class="flex items-center justify-between text-xs font-semibold text-brand-charcoalMuted mb-2">
-              <span>Ringkasan Barang (<span id="checkoutSummaryCount">0</span>)</span>
-              <span id="checkoutSummaryTotal" class="font-serif font-bold text-brand-charcoal text-base">Rp 0</span>
+          <div class="px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-sand/80 mb-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-brand-charcoal">
+              <span>Total (<span id="checkoutSummaryCount">0</span>)</span>
+              <span id="checkoutSummaryTotal" class="font-serif font-bold text-brand-terracotta text-sm">Rp 0</span>
             </div>
-            <div id="checkoutSummaryItems" class="text-xs text-brand-charcoalLight space-y-1">
+            <div id="checkoutSummaryItems" class="text-[11px] text-brand-charcoalMuted space-y-0.5 mt-1.5 pt-1.5 border-t border-brand-sand/50 max-h-20 overflow-y-auto">
               <!-- Item list preview -->
             </div>
           </div>
 
           <!-- Checkout Form -->
-          <form id="checkoutForm" class="space-y-4" onsubmit="window.nevoraCart.handleCheckoutSubmit(event)">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1">
-                Nama Penerima *
-              </label>
-              <input type="text" id="custName" required placeholder="Nama lengkap Anda" 
-                     class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form id="checkoutForm" class="space-y-3" onsubmit="window.nevoraCart.handleCheckoutSubmit(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1">
-                  Nomor WhatsApp *
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                  Nama Penerima *
+                </label>
+                <input type="text" id="custName" required placeholder="Nama lengkap" 
+                       class="w-full px-3 py-2 rounded-lg border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-xs">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                  No. WhatsApp *
                 </label>
                 <input type="tel" id="custPhone" required placeholder="08xxxxxxxxxx" 
-                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1">
-                  Kota / Kabupaten *
-                </label>
-                <input type="text" id="custCity" required placeholder="Contoh: Jakarta Selatan" 
-                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+                       class="w-full px-3 py-2 rounded-lg border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-xs">
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1">
-                Alamat Lengkap Pengiriman *
-              </label>
-              <textarea id="custAddress" rows="2" required placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan, dan kode pos" 
-                        class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-1">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                  Kota *
+                </label>
+                <input type="text" id="custCity" required placeholder="Jakarta" 
+                       class="w-full px-3 py-2 rounded-lg border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-xs">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                  Alamat Lengkap *
+                </label>
+                <input type="text" id="custAddress" required placeholder="Jalan, No. Rumah, Kecamatan, Kode Pos" 
+                       class="w-full px-3 py-2 rounded-lg border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-xs">
+              </div>
             </div>
 
             <!-- Payment Method Selection -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
-                Pilih Metode Pembayaran
+            <div class="pt-0.5">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1.5">
+                Metode Pembayaran
               </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label class="payment-method-card cursor-pointer p-4 rounded-xl border-2 border-brand-terracotta bg-brand-terracottaLight/30 flex items-center gap-3">
-                  <input type="radio" name="paymentMethod" value="QRIS" checked class="text-brand-terracotta focus:ring-brand-terracotta">
-                  <div>
-                    <span class="block text-xs font-bold text-brand-charcoal">QRIS Instant Pay</span>
-                    <span class="block text-[10px] text-brand-charcoalLight">BCA, Mandiri, GoPay, OVO, Dana</span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label id="pmLabelQris" class="payment-method-card cursor-pointer px-3 py-2.5 rounded-xl border-2 border-brand-terracotta bg-brand-terracottaLight/25 flex items-center gap-2 transition-all">
+                  <input type="radio" name="paymentMethod" value="QRIS" checked class="accent-brand-terracotta w-3.5 h-3.5 shrink-0">
+                  <div class="min-w-0">
+                    <span class="block text-xs font-bold text-brand-charcoal leading-tight">QRIS Instan</span>
+                    <span class="block text-[10px] text-brand-charcoalLight truncate">e-Wallet & Bank</span>
                   </div>
                 </label>
 
-                <label class="payment-method-card cursor-pointer p-4 rounded-xl border border-brand-sand bg-white hover:border-brand-sand/80 flex items-center gap-3">
-                  <input type="radio" name="paymentMethod" value="TRANSFER_MANUAL" class="text-brand-terracotta focus:ring-brand-terracotta">
-                  <div>
-                    <span class="block text-xs font-bold text-brand-charcoal">Transfer Bank Manual</span>
-                    <span class="block text-[10px] text-brand-charcoalLight">BCA / Mandiri Virtual Account</span>
+                <label id="pmLabelTransfer" class="payment-method-card cursor-pointer px-3 py-2.5 rounded-xl border border-brand-sand bg-white hover:border-brand-charcoalLight/50 flex items-center gap-2 transition-all">
+                  <input type="radio" name="paymentMethod" value="TRANSFER_MANUAL" class="accent-brand-terracotta w-3.5 h-3.5 shrink-0">
+                  <div class="min-w-0">
+                    <span class="block text-xs font-bold text-brand-charcoal leading-tight">Transfer Bank</span>
+                    <span class="block text-[10px] text-brand-charcoalLight truncate">BCA / Mandiri</span>
                   </div>
                 </label>
               </div>
             </div>
 
-            <div class="pt-4">
-              <button type="submit" class="w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-colors shadow-card flex items-center justify-center gap-2">
+            <div class="pt-2">
+              <button type="submit" id="checkoutSubmitBtn" class="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-colors shadow-sm flex items-center justify-center gap-2">
                 <i data-lucide="qr-code" class="w-4 h-4"></i>
-                <span>Tampilkan QRIS & Selesaikan Pesanan</span>
+                <span id="checkoutSubmitLabel">Lanjut Bayar QRIS</span>
               </button>
             </div>
           </form>
@@ -347,74 +354,72 @@ class NevoraCart {
         </div>
       </div>
 
-      <!-- QRIS PAYMENT MODAL -->
-      <div id="qrisModal" class="fixed inset-0 z-50 bg-brand-charcoal/80 backdrop-blur-md hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl border border-brand-sand text-center space-y-6">
+      <!-- QRIS PAYMENT MODAL (Compact & Minimalist) -->
+      <div id="qrisModal" class="fixed inset-0 z-50 bg-brand-charcoal/70 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 relative shadow-2xl border border-brand-sand/80 text-center space-y-4">
           
-          <button id="closeQrisBtn" class="absolute top-5 right-5 p-2 rounded-full text-brand-charcoal hover:bg-brand-warmBeige transition-colors" aria-label="Tutup QRIS">
-            <i data-lucide="x" class="w-5 h-5"></i>
+          <button id="closeQrisBtn" class="absolute top-3.5 right-3.5 p-1.5 rounded-full text-brand-charcoalLight hover:text-brand-charcoal hover:bg-brand-warmBeige transition-colors" aria-label="Tutup QRIS">
+            <i data-lucide="x" class="w-4 h-4"></i>
           </button>
 
           <!-- QRIS Header -->
-          <div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold tracking-wider uppercase border border-emerald-200">
-              QRIS Nasional Terverifikasi
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold tracking-wider uppercase border border-emerald-200">
+              <i data-lucide="shield-check" class="w-3 h-3"></i>
+              <span>QRIS Terverifikasi</span>
             </span>
-            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mt-2">Scan & Bayar</h3>
-            <p class="text-xs text-brand-charcoalMuted">Dukung semua aplikasi m-Banking dan e-Wallet di Indonesia</p>
+            <h3 class="font-serif text-xl font-bold text-brand-charcoal">Scan & Bayar</h3>
           </div>
 
-          <!-- Total Amount Highlight -->
-          <div class="p-4 rounded-2xl bg-brand-cream border border-brand-sand">
-            <p class="text-xs text-brand-charcoalLight">Total Tagihan:</p>
-            <p id="qrisTotalAmount" class="font-serif text-3xl font-extrabold text-brand-terracotta">Rp 0</p>
-            <p id="qrisOrderId" class="text-[11px] text-brand-charcoalMuted mt-1">ID Pesanan: #NV-202611</p>
+          <!-- Compact Amount Bar -->
+          <div class="px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-sand/80 flex items-center justify-between">
+            <div class="text-left">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-brand-charcoalLight">Total Tagihan</p>
+              <p id="qrisOrderId" class="text-[11px] font-medium text-brand-charcoalMuted">#NV-202611</p>
+            </div>
+            <p id="qrisTotalAmount" class="font-serif text-xl font-bold text-brand-terracotta">Rp 0</p>
           </div>
 
           <!-- QR Image Container -->
-          <div class="p-6 bg-white rounded-2xl border-2 border-dashed border-brand-sand inline-block mx-auto shadow-inner relative group">
-            <!-- Simulated Crisp SVG QR Code for NEVORA -->
-            <img id="qrisImage" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=00020101021226590014ID.LINKAJA.WWW01189360091100215705350208102157050303UMI51440014ID.CO.QRIS.WWW0215ID10200215705350303UMI5204599953033605802ID5914NEVORA%20JOURNAL6007BANDUNG61054011562070703A0163045E1E" 
+          <div class="p-3.5 bg-white rounded-xl border border-dashed border-brand-sand inline-block mx-auto">
+            <img id="qrisImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020101021226590014ID.LINKAJA.WWW01189360091100215705350208102157050303UMI51440014ID.CO.QRIS.WWW0215ID10200215705350303UMI5204599953033605802ID5906NEVORA6007BANDUNG61054011562070703A0163045E1E" 
                  alt="QRIS Nevora" 
-                 class="w-56 h-56 mx-auto rounded-lg">
-            
-            <div class="mt-3 flex items-center justify-center gap-2 text-[10px] font-semibold text-brand-charcoalLight">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                 onerror="this.classList.add('hidden'); document.getElementById('qrisFallbackSvg').classList.remove('hidden');"
+                 class="w-40 h-40 mx-auto rounded-lg">
+            <div id="qrisFallbackSvg" class="hidden w-40 h-40 mx-auto rounded-lg bg-brand-creamSoft border border-brand-sand flex flex-col items-center justify-center text-brand-charcoal p-3">
+              <i data-lucide="qr-code" class="w-16 h-16 text-brand-charcoal mb-1.5"></i>
+              <span class="text-[10px] font-bold uppercase tracking-wider">QRIS NEVORA</span>
+            </div>
+            <div class="mt-2 flex items-center justify-center gap-1.5 text-[10px] font-medium text-brand-charcoalLight">
               <span>NMID: ID1020021570535 · A.N NEVORA</span>
             </div>
           </div>
 
-          <!-- Supported Apps Logos -->
-          <div class="text-center">
-            <p class="text-[10px] uppercase font-bold tracking-widest text-brand-charcoalLight mb-2">Didukung oleh:</p>
-            <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-brand-charcoalMuted">
-              <span class="px-2.5 py-1 rounded bg-brand-warmBeige text-[11px]">BCA Mobile</span>
-              <span class="px-2.5 py-1 rounded bg-brand-warmBeige text-[11px]">Livin' Mandiri</span>
-              <span class="px-2.5 py-1 rounded bg-brand-warmBeige text-[11px]">GoPay</span>
-              <span class="px-2.5 py-1 rounded bg-brand-warmBeige text-[11px]">OVO</span>
-              <span class="px-2.5 py-1 rounded bg-brand-warmBeige text-[11px]">Dana</span>
-              <span class="px-2.5 py-1 rounded bg-brand-warmBeige text-[11px]">ShopeePay</span>
-            </div>
-          </div>
+          <!-- Supported Apps (Compact Single Line) -->
+          <p class="text-[10px] text-brand-charcoalLight">
+            Mendukung <span class="font-semibold text-brand-charcoalMuted">BCA · Mandiri · GoPay · OVO · Dana · ShopeePay</span>
+          </p>
 
           <!-- Confirmation Action -->
-          <div class="space-y-3 pt-2">
-            <button id="qrisConfirmWaBtn" class="w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-elevated flex items-center justify-center gap-2">
+          <div class="space-y-1.5 pt-1">
+            <button id="qrisConfirmWaBtn" class="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm flex items-center justify-center gap-2">
               <i data-lucide="check-circle" class="w-4 h-4"></i>
-              <span>Sudah Bayar? Konfirmasi via WhatsApp</span>
+              <span>Konfirmasi Bayar via WhatsApp</span>
             </button>
-            <p class="text-[11px] text-brand-charcoalLight">
-              Klik tombol di atas untuk mengirimkan bukti transfer secara langsung ke WhatsApp Admin.
-            </p>
+            <button type="button" id="backToCheckoutBtn" class="w-full py-1.5 text-[11px] font-semibold text-brand-charcoalLight hover:text-brand-terracotta transition-colors">
+              Ubah Data / Metode Pembayaran
+            </button>
           </div>
 
         </div>
       </div>
 
-      <!-- TOAST NOTIFICATION -->
-      <div id="nevoraToast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-brand-charcoal text-white px-5 py-3 rounded-full text-xs font-semibold shadow-2xl flex items-center gap-2 pointer-events-none opacity-0 transition-opacity duration-300">
-        <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toastMessage">Barang berhasil ditambahkan</span>
+      <!-- TOAST NOTIFICATION (Singkat & Rapi) -->
+      <div id="nevoraToast" class="fixed top-24 right-4 sm:right-6 z-50 bg-brand-charcoal text-white px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-white/10 flex items-center gap-2.5 max-w-xs sm:max-w-sm pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+        <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+          <i data-lucide="check" class="w-3.5 h-3.5"></i>
+        </span>
+        <span id="toastMessage" class="leading-snug">Barang sudah masuk ke keranjang</span>
       </div>
     `;
 
@@ -434,12 +439,54 @@ class NevoraCart {
       this.openCheckoutModal();
     });
 
+    const checkoutModal = document.getElementById('checkoutModal');
+    const qrisModal = document.getElementById('qrisModal');
+
     document.getElementById('closeCheckoutBtn').addEventListener('click', () => {
-      document.getElementById('checkoutModal').classList.add('hidden');
+      checkoutModal.classList.add('hidden');
+    });
+    checkoutModal.addEventListener('click', (e) => {
+      if (e.target === checkoutModal) checkoutModal.classList.add('hidden');
     });
 
     document.getElementById('closeQrisBtn').addEventListener('click', () => {
-      document.getElementById('qrisModal').classList.add('hidden');
+      qrisModal.classList.add('hidden');
+    });
+    qrisModal.addEventListener('click', (e) => {
+      if (e.target === qrisModal) qrisModal.classList.add('hidden');
+    });
+
+    document.getElementById('backToCheckoutBtn').addEventListener('click', () => {
+      qrisModal.classList.add('hidden');
+      checkoutModal.classList.remove('hidden');
+    });
+
+    // Payment Method Radio Visual Toggle
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const isQris = e.target.value === 'QRIS';
+        const qrisCard = document.getElementById('pmLabelQris');
+        const tfCard = document.getElementById('pmLabelTransfer');
+        const submitLabel = document.getElementById('checkoutSubmitLabel');
+
+        if (isQris) {
+          qrisCard.className = 'payment-method-card cursor-pointer px-3 py-2.5 rounded-xl border-2 border-brand-terracotta bg-brand-terracottaLight/25 flex items-center gap-2 transition-all';
+          tfCard.className = 'payment-method-card cursor-pointer px-3 py-2.5 rounded-xl border border-brand-sand bg-white hover:border-brand-charcoalLight/50 flex items-center gap-2 transition-all';
+          if (submitLabel) submitLabel.innerText = 'Lanjut Bayar QRIS';
+        } else {
+          tfCard.className = 'payment-method-card cursor-pointer px-3 py-2.5 rounded-xl border-2 border-brand-terracotta bg-brand-terracottaLight/25 flex items-center gap-2 transition-all';
+          qrisCard.className = 'payment-method-card cursor-pointer px-3 py-2.5 rounded-xl border border-brand-sand bg-white hover:border-brand-charcoalLight/50 flex items-center gap-2 transition-all';
+          if (submitLabel) submitLabel.innerText = 'Kirim Pesanan ke WhatsApp';
+        }
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        this.closeDrawer();
+        checkoutModal.classList.add('hidden');
+        qrisModal.classList.add('hidden');
+      }
     });
 
     // Re-bind Lucide icons
@@ -510,8 +557,14 @@ class NevoraCart {
       document.getElementById('qrisOrderId').innerText = `ID Pesanan: #${orderId}`;
 
       // Update dynamic QR Code image URL with specific order amount
-      const qrData = `00020101021226590014ID.LINKAJA.WWW01189360091100215705350208102157050303UMI51440014ID.CO.QRIS.WWW0215ID10200215705350303UMI520459995303360540${total}5802ID5914NEVORA%20JOURNAL6007BANDUNG61054011562070703${orderId}6304`;
-      document.getElementById('qrisImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(qrData)}`;
+      const qrData = `00020101021226590014ID.LINKAJA.WWW01189360091100215705350208102157050303UMI51440014ID.CO.QRIS.WWW0215ID10200215705350303UMI520459995303360540${total}5802ID5906NEVORA6007BANDUNG61054011562070703${orderId}6304`;
+      const qrImg = document.getElementById('qrisImage');
+      const qrFallback = document.getElementById('qrisFallbackSvg');
+      if (qrFallback) qrFallback.classList.add('hidden');
+      if (qrImg) {
+        qrImg.classList.remove('hidden');
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
+      }
 
       // Attach WhatsApp Confirmation Handler
       document.getElementById('qrisConfirmWaBtn').onclick = () => {
@@ -589,21 +642,21 @@ class NevoraCart {
       `;
     } else {
       itemsContainer.innerHTML = this.cart.map(item => `
-        <div class="p-4 rounded-2xl bg-white border border-brand-sand flex items-center gap-4 shadow-soft">
-          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-brand-sand/50">
+        <div class="p-3 rounded-xl bg-white border border-brand-sand/80 flex items-center gap-3 shadow-soft">
+          <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover border border-brand-sand/50 shrink-0">
           <div class="flex-1 min-w-0">
-            <h4 class="font-serif text-sm font-bold text-brand-charcoal truncate">${item.name}</h4>
-            <p class="text-[11px] text-brand-terracotta font-medium">Varian: ${item.color}</p>
-            <p class="font-serif text-xs font-bold text-brand-charcoal mt-1">${this.formatIDR(item.price)}</p>
+            <h4 class="font-serif text-xs font-bold text-brand-charcoal truncate">${item.name}</h4>
+            <p class="text-[10px] text-brand-terracotta font-medium truncate">${item.color}</p>
+            <p class="font-serif text-xs font-bold text-brand-charcoal mt-0.5">${this.formatIDR(item.price)}</p>
           </div>
-          <div class="flex flex-col items-end gap-2">
-            <button onclick="window.nevoraCart.removeItem('${item.id}', '${item.color}')" class="text-brand-charcoalLight hover:text-red-500 transition-colors p-1" title="Hapus">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <button onclick="window.nevoraCart.removeItem('${item.id}', '${item.color}')" class="text-brand-charcoalLight hover:text-red-500 transition-colors p-0.5" title="Hapus">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
-            <div class="flex items-center border border-brand-sand rounded-lg bg-brand-warmBeige/40">
-              <button onclick="window.nevoraCart.updateQty('${item.id}', '${item.color}', -1)" class="px-2 py-0.5 text-xs text-brand-charcoal hover:bg-brand-sand/50 rounded-l transition-colors">-</button>
-              <span class="px-2 text-xs font-bold text-brand-charcoal">${item.qty}</span>
-              <button onclick="window.nevoraCart.updateQty('${item.id}', '${item.color}', 1)" class="px-2 py-0.5 text-xs text-brand-charcoal hover:bg-brand-sand/50 rounded-r transition-colors">+</button>
+            <div class="flex items-center border border-brand-sand rounded-md bg-brand-warmBeige/40">
+              <button onclick="window.nevoraCart.updateQty('${item.id}', '${item.color}', -1)" class="px-1.5 py-0.5 text-xs text-brand-charcoal hover:bg-brand-sand/50 rounded-l transition-colors">-</button>
+              <span class="px-1.5 text-[11px] font-bold text-brand-charcoal">${item.qty}</span>
+              <button onclick="window.nevoraCart.updateQty('${item.id}', '${item.color}', 1)" class="px-1.5 py-0.5 text-xs text-brand-charcoal hover:bg-brand-sand/50 rounded-r transition-colors">+</button>
             </div>
           </div>
         </div>
@@ -621,9 +674,10 @@ class NevoraCart {
     if (!toast || !toastMsg) return;
 
     toastMsg.innerText = msg;
-    toast.classList.remove('opacity-0');
-    setTimeout(() => {
-      toast.classList.add('opacity-0');
+    toast.classList.remove('opacity-0', '-translate-y-2');
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', '-translate-y-2');
     }, 2800);
   }
 }
