@@ -373,308 +373,179 @@
         </div>
       </div>
 
-      <!-- 1. FORMULIR PERTANYAAN & FORMULIR ULASAN (2 KOLOM SEJAJAR) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-        <!-- Left: Formulir Pertanyaan & Konsultasi (6 Cols) -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-3xl border border-brand-sand shadow-card space-y-5">
+      <!-- FORMULIR KOMPLAIN, ULASAN & LAYANAN PELANGGAN (SESUAI REFERENSI) -->
+      <section aria-labelledby="serviceFormHeading" class="bg-white p-6 sm:p-10 rounded-3xl border border-brand-sand shadow-card space-y-6">
+        
+        <!-- Header Card -->
+        <div class="space-y-3 border-b border-brand-sand/60 pb-5">
+          <h2 id="serviceFormHeading" class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal">
+            Formulir Komplain & Layanan Pelanggan
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-charcoalMuted">
+            Setiap laporan tercatat dengan nomor tiket resmi & langsung ditinjau tim pengelola Nevora.
+          </p>
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-terracotta block">Formulir Pesan Interaktif</span>
-            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mt-1">Kirimkan Pertanyaan Anda</h3>
-            <p class="text-xs text-brand-charcoalMuted mt-1">
-              Data yang Anda masukkan akan langsung diformat rapi dan diteruskan ke WhatsApp resmi kami.
-            </p>
-          </div>
-
-          <form id="contactPageForm" onsubmit="handleContactPageSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Nama Lengkap Anda *
-                </label>
-                <input type="text" id="contactName" required placeholder="Contoh: Nadia Safira" 
-                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Nomor WhatsApp Aktif *
-                </label>
-                <input type="tel" id="contactPhone" required placeholder="Contoh: 081234567890" 
-                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Alamat Email (Opsional)
-                </label>
-                <input type="email" id="contactEmail" placeholder="nama@email.com" 
-                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Topik Pertanyaan *
-                </label>
-                <select id="contactTopic" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-                  <option value="Konsultasi Model & Ukuran Tas">Konsultasi Model & Ukuran Tas</option>
-                  <option value="Cek Ketersediaan Stok & Warna">Cek Ketersediaan Stok & Warna</option>
-                  <option value="Konfirmasi Bukti Pembayaran QRIS">Konfirmasi Bukti Pembayaran QRIS</option>
-                  <option value="Kemitraan, Reseller & Pesanan Custom">Kemitraan, Reseller & Pesanan Custom</option>
-                  <option value="Lainnya">Pertanyaan Lainnya</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Koleksi Tas yang Diminati
-              </label>
-              <select id="contactProduct" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-                <option value="Nevora Luna Sling Bag (Rp 175.000)">Nevora Luna Sling Bag (Rp 175.000)</option>
-                <option value="Nevora Terra Totebag (Rp 195.000)">Nevora Terra Totebag (Rp 195.000)</option>
-                <option value="Nevora Atlas Backpack (Rp 285.000)">Nevora Atlas Backpack (Rp 285.000)</option>
-                <option value="Nevora Vanya Shoulder Bag (Rp 210.000)">Nevora Vanya Shoulder Bag (Rp 210.000)</option>
-                <option value="Nevora Sienna Wallet (Rp 125.000)">Nevora Sienna Wallet (Rp 125.000)</option>
-                <option value="Nevora Clara Handbag (Rp 235.000)">Nevora Clara Handbag (Rp 235.000)</option>
-                <option value="Tertarik Lebih dari 1 Model / Koleksi Keseluruhan">Tertarik Lebih dari 1 Model / Koleksi Keseluruhan</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Pesan atau Pertanyaan Anda *
-              </label>
-              <textarea id="contactMessage" rows="3" required 
-                        placeholder="Tuliskan pertanyaan detail Anda di sini, misalnya: Apakah totebag terra muat laptop Asus 14 inch?" 
-                        class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm"></textarea>
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-all duration-300 shadow-card flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span>Kirimkan Pesan Langsung ke WhatsApp</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Right: Formulir Ulasan Pelanggan (6 Cols) -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-3xl border border-brand-sand shadow-card space-y-5">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-terracotta block">Testimoni Pelanggan</span>
-            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mt-1">Formulir Ulasan Produk</h3>
-            <p class="text-xs text-brand-charcoalMuted mt-1">
-              Bagikan pengalaman Anda menggunakan tas Nevora untuk membantu pembeli lainnya.
-            </p>
-          </div>
-
-          <form id="reviewForm" onsubmit="handleReviewSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Nama Anda *
-                </label>
-                <input type="text" id="reviewName" required placeholder="Contoh: Rina Putri" 
-                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Kota Asal (Opsional)
-                </label>
-                <input type="text" id="reviewCity" placeholder="Contoh: Bandung" 
-                       class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Tas yang Diulas *
-              </label>
-              <select id="reviewProduct" required class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-                <option value="Nevora Luna Sling Bag">Nevora Luna Sling Bag</option>
-                <option value="Nevora Terra Totebag">Nevora Terra Totebag</option>
-                <option value="Nevora Atlas Backpack">Nevora Atlas Backpack</option>
-                <option value="Nevora Vanya Shoulder Bag">Nevora Vanya Shoulder Bag</option>
-                <option value="Nevora Sienna Wallet">Nevora Sienna Wallet</option>
-                <option value="Nevora Clara Handbag">Nevora Clara Handbag</option>
-              </select>
-            </div>
-
-            <!-- Interactive Star Rating -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Penilaian Bintang *
-              </label>
-              <input type="hidden" id="reviewRating" value="5">
-              <div class="flex items-center gap-2 bg-brand-creamSoft border border-brand-sand rounded-xl px-4 py-2.5">
-                <div id="starRatingButtons" class="flex items-center gap-1">
-                  <button type="button" onclick="setReviewRating(1)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="1 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
-                  <button type="button" onclick="setReviewRating(2)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="2 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
-                  <button type="button" onclick="setReviewRating(3)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="3 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
-                  <button type="button" onclick="setReviewRating(4)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="4 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
-                  <button type="button" onclick="setReviewRating(5)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="5 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
-                </div>
-                <span id="reviewRatingLabel" class="text-xs font-semibold text-brand-charcoalMuted ml-2">5 / 5 — Sangat Puas</span>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Tulis Ulasan Anda *
-              </label>
-              <textarea id="reviewComment" rows="3" required 
-                        placeholder="Ceritakan kualitas bahan, kerapian jahitan, warna, dan kenyamanan saat dipakai..." 
-                        class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm"></textarea>
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-brand-terracotta transition-all duration-300 shadow-card flex items-center justify-center gap-2">
-              <i data-lucide="star" class="w-4 h-4"></i>
-              <span>Kirim & Tampilkan Ulasan</span>
-            </button>
-          </form>
-
-          <!-- Ulasan Terbaru Preview -->
-          <div id="submittedReviewsBox" class="pt-4 border-t border-brand-sand/70 space-y-2.5 hidden">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-terracotta">Ulasan Terkini Anda</p>
-            <div id="submittedReviewsList" class="space-y-2 max-h-40 overflow-y-auto"></div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 2. FORMULIR KRITIK, SARAN, ATAU KOMPLAIN PELANGGAN -->
-      <section aria-labelledby="complaintHeading" class="bg-white p-6 sm:p-10 rounded-3xl border border-brand-sand shadow-card space-y-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-sand/60 pb-5">
-          <div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-terracotta">
-              <i data-lucide="message-square-warning" class="w-4 h-4"></i>
-              <span>Pusat Aspirasi & Penanganan Keluhan</span>
+            <span class="inline-block px-3.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-brand-terracottaDark bg-brand-terracottaLight/60 border border-brand-terracotta/40">
+              Garansi Respon 1×24 Jam
             </span>
-            <h2 id="complaintHeading" class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal mt-1">
-              Formulir Kritik, Saran, atau Komplain
-            </h2>
-            <p class="text-xs sm:text-sm text-brand-charcoalMuted mt-1 max-w-2xl">
-              Masukan Anda sangat berarti bagi kami. Jika mengalami kendala pada produk, silakan lampirkan bukti foto/video agar tim kami dapat segera memproses garansi atau penukaran.
-            </p>
           </div>
-          <span class="px-3.5 py-1.5 rounded-full bg-brand-terracottaLight text-brand-terracotta text-[11px] font-bold uppercase tracking-wider shrink-0">
-            Respon Maks. 1x24 Jam
-          </span>
         </div>
 
-        <form id="complaintForm" onsubmit="handleComplaintSubmit(event)" class="space-y-5">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Nama Lengkap *
-              </label>
-              <input type="text" id="compName" required placeholder="Nama lengkap Anda" 
-                     class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Nomor WhatsApp Aktif *
-              </label>
-              <input type="tel" id="compPhone" required placeholder="08xxxxxxxxxx" 
-                     class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                ID Pesanan (Opsional)
-              </label>
-              <input type="text" id="compOrderId" placeholder="Contoh: #NV-202611" 
-                     class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-            </div>
-          </div>
-
-          <!-- Pilih Jenis Laporan -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-2">
-              Kategori Pengajuan *
+        <form id="serviceCenterForm" onsubmit="handleServiceCenterSubmit(event)" class="space-y-6">
+          
+          <!-- Pilih Topik Layanan (4 Tab Segmented Bar) -->
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-brand-charcoalMuted">
+              Pilih Topik Layanan
             </label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <label id="compTypeKritik" class="cursor-pointer p-4 rounded-2xl border-2 border-brand-terracotta bg-brand-terracottaLight/25 flex items-center gap-3 transition-all">
-                <input type="radio" name="complaintType" value="Kritik & Saran" checked onchange="toggleComplaintFields()" class="accent-brand-terracotta w-4 h-4 shrink-0">
-                <div>
-                  <span class="block text-xs font-bold text-brand-charcoal">Kritik & Saran</span>
-                  <span class="block text-[10px] text-brand-charcoalMuted">Masukan pengembangan produk/toko</span>
-                </div>
-              </label>
-
-              <label id="compTypeProduk" class="cursor-pointer p-4 rounded-2xl border border-brand-sand bg-brand-creamSoft hover:bg-brand-warmBeige/50 flex items-center gap-3 transition-all">
-                <input type="radio" name="complaintType" value="Komplain Produk" onchange="toggleComplaintFields()" class="accent-brand-terracotta w-4 h-4 shrink-0">
-                <div>
-                  <span class="block text-xs font-bold text-brand-charcoal">Komplain Produk</span>
-                  <span class="block text-[10px] text-brand-charcoalMuted">Cacat jahitan, salah warna, rusak</span>
-                </div>
-              </label>
-
-              <label id="compTypePelayanan" class="cursor-pointer p-4 rounded-2xl border border-brand-sand bg-brand-creamSoft hover:bg-brand-warmBeige/50 flex items-center gap-3 transition-all">
-                <input type="radio" name="complaintType" value="Komplain Pelayanan" onchange="toggleComplaintFields()" class="accent-brand-terracotta w-4 h-4 shrink-0">
-                <div>
-                  <span class="block text-xs font-bold text-brand-charcoal">Komplain Pelayanan</span>
-                  <span class="block text-[10px] text-brand-charcoalMuted">Kendala admin, respon, pengiriman</span>
-                </div>
-              </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-brand-warmBeige border border-brand-sand/70">
+              <button type="button" onclick="selectServiceTopic('Komplain Produk')" data-topic="Komplain Produk"
+                      class="topic-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-brand-terracotta shadow-sm transition-all">
+                Komplain Produk
+              </button>
+              <button type="button" onclick="selectServiceTopic('Ulasan Produk')" data-topic="Ulasan Produk"
+                      class="topic-tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold text-brand-charcoalMuted hover:text-brand-charcoal transition-all">
+                Ulasan Produk
+              </button>
+              <button type="button" onclick="selectServiceTopic('Tanya Produk')" data-topic="Tanya Produk"
+                      class="topic-tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold text-brand-charcoalMuted hover:text-brand-charcoal transition-all">
+                Tanya Produk
+              </button>
+              <button type="button" onclick="selectServiceTopic('Saran Layanan')" data-topic="Saran Layanan"
+                      class="topic-tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold text-brand-charcoalMuted hover:text-brand-charcoal transition-all">
+                Saran Layanan
+              </button>
             </div>
           </div>
 
-          <!-- Conditional Block 1: Komplain Produk (Produk + Upload Bukti) -->
-          <div id="productComplaintFields" class="hidden p-5 rounded-2xl bg-brand-cream border border-brand-sand space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Produk yang Dikomplain *
-                </label>
-                <select id="compProductSelect" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-                  <option value="Nevora Luna Sling Bag">Nevora Luna Sling Bag</option>
-                  <option value="Nevora Terra Totebag">Nevora Terra Totebag</option>
-                  <option value="Nevora Atlas Backpack">Nevora Atlas Backpack</option>
-                  <option value="Nevora Vanya Shoulder Bag">Nevora Vanya Shoulder Bag</option>
-                  <option value="Nevora Sienna Wallet">Nevora Sienna Wallet</option>
-                  <option value="Nevora Clara Handbag">Nevora Clara Handbag</option>
-                </select>
+          <!-- 1. BOX PEMILIH VISUAL PRODUK (MULTI-PILIH + FILTER KATEGORI) -->
+          <div id="visualProductSelectorBox" class="p-4 sm:p-6 rounded-2xl bg-brand-creamSoft border border-brand-sand space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="package" class="w-4 h-4 text-brand-terracotta shrink-0"></i>
+                <span id="productStepHeading" class="text-xs sm:text-sm font-bold text-brand-charcoal">
+                  1. Klik Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)
+                </span>
               </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                  Jenis Kendala Produk *
-                </label>
-                <select id="compProductIssue" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-                  <option value="Cacat Jahitan / Material">Cacat Jahitan / Material</option>
-                  <option value="Ritsleting / Pengait Bermasalah">Ritsleting / Pengait Bermasalah</option>
-                  <option value="Salah Kirim Model / Warna">Salah Kirim Model / Warna</option>
-                  <option value="Paket Kurang / Tidak Lengkap">Paket Kurang / Tidak Lengkap</option>
-                  <option value="Kerusakan Selama Pengiriman">Kerusakan Selama Pengiriman</option>
-                </select>
-              </div>
+              <button type="button" onclick="clearSelectedServiceProducts()" id="clearSelectedBtn"
+                      class="text-xs font-bold text-brand-terracotta hover:text-brand-terracottaDark transition-colors">
+                Hapus Pilihan (<span id="selectedCountTop">0</span>)
+              </button>
             </div>
 
-            <!-- Upload Bukti Foto / Video -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-                Lampirkan Bukti Foto / Video Komplain Produk *
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="filterServiceProducts('all')" data-cat="all"
+                      class="svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-charcoal text-white transition-all">
+                Semua Koleksi
+              </button>
+              <button type="button" onclick="filterServiceProducts('Sling Bag')" data-cat="Sling Bag"
+                      class="svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-brand-charcoalMuted border border-brand-sand hover:bg-brand-warmBeige transition-all">
+                Sling Bag
+              </button>
+              <button type="button" onclick="filterServiceProducts('Totebag')" data-cat="Totebag"
+                      class="svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-brand-charcoalMuted border border-brand-sand hover:bg-brand-warmBeige transition-all">
+                Totebag
+              </button>
+              <button type="button" onclick="filterServiceProducts('Backpack')" data-cat="Backpack"
+                      class="svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-brand-charcoalMuted border border-brand-sand hover:bg-brand-warmBeige transition-all">
+                Backpack
+              </button>
+              <button type="button" onclick="filterServiceProducts('Shoulder Bag')" data-cat="Shoulder Bag"
+                      class="svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-brand-charcoalMuted border border-brand-sand hover:bg-brand-warmBeige transition-all">
+                Shoulder Bag
+              </button>
+              <button type="button" onclick="filterServiceProducts('Wallet')" data-cat="Wallet"
+                      class="svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-brand-charcoalMuted border border-brand-sand hover:bg-brand-warmBeige transition-all">
+                Wallet
+              </button>
+              <button type="button" onclick="filterServiceProducts('Handbag')" data-cat="Handbag"
+                      class="svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-brand-charcoalMuted border border-brand-sand hover:bg-brand-warmBeige transition-all">
+                Handbag
+              </button>
+            </div>
+
+            <!-- 2-Column Scrollable Product Checklist Cards -->
+            <div id="serviceProductGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
+              <!-- Populated dynamically by JS for all 6 products -->
+            </div>
+
+            <!-- Selected Products Chips Summary Row -->
+            <div class="pt-3 border-t border-brand-sand/70 flex flex-wrap items-center gap-2 min-h-[34px]">
+              <span class="text-xs font-semibold text-emerald-700">
+                Produk dipilih (<span id="selectedCountBottom">0</span>):
+              </span>
+              <div id="selectedProductChips" class="flex flex-wrap items-center gap-2">
+                <span class="text-xs text-brand-charcoalLight italic">Belum ada produk dipilih</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. PILIH BAGIAN KELUHAN (UNTUK KOMPLAIN & SARAN) -->
+          <div id="complaintAspectSection" class="space-y-3">
+            <label class="block text-xs sm:text-sm font-bold text-brand-charcoal">
+              2. Pilih Bagian Keluhan (Produk, Pelayanan & Lainnya)
+            </label>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="selectComplaintPart('Admin & Staf')" data-part="Admin & Staf"
+                      class="part-pill-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-brand-sand text-brand-charcoalMuted hover:bg-brand-warmBeige transition-all">
+                Admin & Staf
+              </button>
+              <button type="button" onclick="selectComplaintPart('Produk & Kualitas')" data-part="Produk & Kualitas"
+                      class="part-pill-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-terracottaLight/40 border-2 border-brand-terracotta text-brand-terracottaDark transition-all">
+                Produk & Kualitas
+              </button>
+              <button type="button" onclick="selectComplaintPart('Pengiriman & Kemasan')" data-part="Pengiriman & Kemasan"
+                      class="part-pill-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-brand-sand text-brand-charcoalMuted hover:bg-brand-warmBeige transition-all">
+                Pengiriman & Kemasan
+              </button>
+              <button type="button" onclick="selectComplaintPart('Pembayaran & Garansi')" data-part="Pembayaran & Garansi"
+                      class="part-pill-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-brand-sand text-brand-charcoalMuted hover:bg-brand-warmBeige transition-all">
+                Pembayaran & Garansi
+              </button>
+            </div>
+            <p id="complaintPartDescription" class="text-xs text-brand-charcoalMuted leading-relaxed">
+              <strong class="text-brand-charcoal">Produk &amp; Kualitas Tas:</strong> Cacat jahitan, ritsleting/pengait bermasalah, salah kirim warna/model, atau kondisi material.
+            </p>
+
+            <!-- Dropdown Spesifik Pelayanan (Muncul saat bagian pelayanan dipilih) -->
+            <div id="serviceDropdownBlock" class="hidden p-4 rounded-2xl bg-brand-cream border border-brand-sand space-y-2">
+              <label for="compServiceCategory" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal">
+                Detail Keluhan Pelayanan *
               </label>
-              <div class="border-2 border-dashed border-brand-sand hover:border-brand-terracotta rounded-2xl p-5 bg-white text-center transition-colors">
+              <select id="compServiceCategory" class="w-full px-4 py-2.5 rounded-xl border border-brand-sand bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-xs sm:text-sm">
+                <option value="Kecepatan Respon Admin WhatsApp">Kecepatan Respon Admin WhatsApp</option>
+                <option value="Keramahan & Komunikasi Staf">Keramahan & Komunikasi Staf</option>
+                <option value="Kesesuaian Info Stok, Warna, atau Harga">Kesesuaian Info Stok, Warna, atau Harga</option>
+                <option value="Keterlambatan Pengemasan & Pengiriman Paket">Keterlambatan Pengemasan & Pengiriman Paket</option>
+                <option value="Kendala Proses Klaim Garansi / Penukaran">Kendala Proses Klaim Garansi / Penukaran</option>
+                <option value="Aspek Pelayanan Lainnya">Aspek Pelayanan Lainnya</option>
+              </select>
+            </div>
+
+            <!-- Upload Bukti Foto / Video (Muncul saat Komplain Produk aktif) -->
+            <div id="proofUploadBlock" class="p-4 rounded-2xl bg-brand-cream border border-brand-sand space-y-2.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal">
+                Lampirkan Bukti Foto / Video Produk *
+              </label>
+              <div class="border-2 border-dashed border-brand-sand hover:border-brand-terracotta rounded-xl p-4 bg-white text-center transition-colors">
                 <input type="file" id="compProofFile" accept="image/*,video/*" onchange="previewComplaintProof(event)" class="hidden">
-                <label for="compProofFile" class="cursor-pointer block space-y-2">
-                  <div class="w-11 h-11 rounded-full bg-brand-warmBeige text-brand-terracotta flex items-center justify-center mx-auto">
+                <label for="compProofFile" class="cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-brand-warmBeige text-brand-terracotta flex items-center justify-center shrink-0">
                     <i data-lucide="upload-cloud" class="w-5 h-5"></i>
                   </div>
-                  <p class="text-xs font-bold text-brand-charcoal">Klik untuk Unggah Bukti Foto atau Video Unboxing</p>
-                  <p class="text-[11px] text-brand-charcoalLight">Format JPG, PNG, MP4 (Maks. disarankan jelas menampilkan bagian kendala produk)</p>
+                  <div class="text-left">
+                    <p class="text-xs font-bold text-brand-charcoal">Klik untuk Unggah Bukti Foto atau Video Unboxing</p>
+                    <p class="text-[11px] text-brand-charcoalLight">Format JPG, PNG, MP4 — menampilkan bagian produk yang dikomplain</p>
+                  </div>
                 </label>
-                <div id="compProofPreview" class="hidden mt-4 pt-4 border-t border-brand-sand/60 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <img id="compProofImg" src="" alt="Preview Bukti Komplain" class="hidden w-20 h-20 rounded-xl object-cover border border-brand-sand shadow-sm">
+                <div id="compProofPreview" class="hidden mt-3 pt-3 border-t border-brand-sand/60 flex items-center justify-center gap-3">
+                  <img id="compProofImg" src="" alt="Preview Bukti Komplain" class="hidden w-14 h-14 rounded-lg object-cover border border-brand-sand">
                   <div class="text-left">
                     <p id="compProofFileName" class="text-xs font-bold text-emerald-700"></p>
-                    <p class="text-[10px] text-brand-charcoalLight">Bukti siap dilampirkan saat konfirmasi ke WhatsApp Admin.</p>
+                    <p class="text-[10px] text-brand-charcoalLight">Bukti siap dilampirkan di WhatsApp Admin.</p>
                   </div>
-                  <button type="button" onclick="clearComplaintProof()" class="px-3 py-1 rounded-lg text-[11px] font-semibold bg-red-50 text-red-600 hover:bg-red-100">
+                  <button type="button" onclick="clearComplaintProof()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-red-50 text-red-600 hover:bg-red-100">
                     Hapus
                   </button>
                 </div>
@@ -682,40 +553,81 @@
             </div>
           </div>
 
-          <!-- Conditional Block 2: Komplain Pelayanan (Dropdown Pilihan) -->
-          <div id="serviceComplaintFields" class="hidden p-5 rounded-2xl bg-brand-cream border border-brand-sand space-y-3">
-            <label for="compServiceCategory" class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal">
-              Pilih Aspek Komplain Pelayanan *
+          <!-- 2B. PENILAIAN BINTANG (MUNCUL SAAT TAB ULASAN PRODUK AKTIF) -->
+          <div id="reviewRatingSection" class="hidden space-y-2">
+            <label class="block text-xs sm:text-sm font-bold text-brand-charcoal">
+              2. Berikan Penilaian Bintang Anda *
             </label>
-            <select id="compServiceCategory" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
-              <option value="Kecepatan Respon Admin WhatsApp">Kecepatan Respon Admin WhatsApp</option>
-              <option value="Keramahan & Komunikasi Layanan">Keramahan & Komunikasi Layanan</option>
-              <option value="Kesesuaian Informasi Stok, Warna, atau Harga">Kesesuaian Informasi Stok, Warna, atau Harga</option>
-              <option value="Keterlambatan Pengemasan & Pengiriman Paket">Keterlambatan Pengemasan & Pengiriman Paket</option>
-              <option value="Kendala Proses Klaim Garansi / Penukaran">Kendala Proses Klaim Garansi / Penukaran</option>
-              <option value="Aspek Pelayanan Lainnya">Aspek Pelayanan Lainnya</option>
-            </select>
+            <input type="hidden" id="reviewRating" value="5">
+            <div class="flex items-center gap-2 bg-brand-creamSoft border border-brand-sand rounded-xl px-4 py-2.5">
+              <div id="starRatingButtons" class="flex items-center gap-1">
+                <button type="button" onclick="setReviewRating(1)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="1 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                <button type="button" onclick="setReviewRating(2)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="2 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                <button type="button" onclick="setReviewRating(3)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="3 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                <button type="button" onclick="setReviewRating(4)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="4 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+                <button type="button" onclick="setReviewRating(5)" class="star-btn p-1 text-amber-400 hover:scale-110 transition-transform" aria-label="5 Bintang"><i data-lucide="star" class="w-5 h-5 fill-current"></i></button>
+              </div>
+              <span id="reviewRatingLabel" class="text-xs font-semibold text-brand-charcoalMuted ml-2">5 / 5 — Sangat Puas</span>
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">
-              Detail Kritik, Saran, atau Kronologi Komplain *
+          <!-- 3. DATA PELANGGAN & DETAIL PESAN -->
+          <div class="space-y-4 pt-2 border-t border-brand-sand/60">
+            <label class="block text-xs sm:text-sm font-bold text-brand-charcoal">
+              3. Data Pengirim &amp; Detail Laporan
             </label>
-            <textarea id="compMessage" rows="3" required 
-                      placeholder="Jelaskan saran perbaikan atau detail keluhan Anda secara lengkap agar tim kami dapat menindaklanjuti dengan cepat..." 
-                      class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm"></textarea>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                  Nama Lengkap *
+                </label>
+                <input type="text" id="svcName" required placeholder="Contoh: Nadia Safira" 
+                       class="w-full px-4 py-2.5 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                  No. WhatsApp Aktif *
+                </label>
+                <input type="tel" id="svcPhone" required placeholder="08xxxxxxxxxx" 
+                       class="w-full px-4 py-2.5 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                  ID Pesanan / Kota (Opsional)
+                </label>
+                <input type="text" id="svcRef" placeholder="Contoh: #NV-202611 / Bandung" 
+                       class="w-full px-4 py-2.5 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-charcoalMuted mb-1">
+                Keterangan Lengkap *
+              </label>
+              <textarea id="svcMessage" rows="3" required 
+                        placeholder="Tuliskan detail keluhan produk yang dipilih, kronologi, ulasan, atau pertanyaan Anda secara jelas..." 
+                        class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-creamSoft focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-terracotta/40 text-sm"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
+              <p id="svcStatusNotice" class="text-xs text-brand-charcoalMuted">
+                Laporan otomatis menghasilkan nomor tiket resmi & diteruskan ke layanan Nevora.
+              </p>
+              <button type="submit" id="svcSubmitBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-all duration-300 shadow-card flex items-center justify-center gap-2 shrink-0">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span id="svcSubmitLabel">Kirim Laporan Resmi</span>
+              </button>
+            </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
-            <p id="compStatusNotice" class="text-xs text-brand-charcoalMuted">
-              Laporan akan diformat otomatis ke tim Customer Care Nevora.
-            </p>
-            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-terracotta text-white hover:bg-brand-terracottaDark transition-all duration-300 shadow-card flex items-center justify-center gap-2 shrink-0">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span>Kirim Kritik / Saran / Komplain</span>
-            </button>
-          </div>
         </form>
+
+        <!-- Daftar Ulasan Terkini (Tampil jika ada ulasan tersimpan) -->
+        <div id="submittedReviewsBox" class="pt-5 border-t border-brand-sand/70 space-y-3 hidden">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-terracotta">Ulasan Pelanggan Terbaru</p>
+          <div id="submittedReviewsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
       </section>
 
       <!-- 3. INFORMASI LAYANAN: KOMITMEN KUALITAS & PENGIRIMAN NEVORA (DIPISAH DI BAGIAN BAWAH) -->
@@ -886,35 +798,221 @@
     if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
     if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('hidden'));
 
-    // Handle Form to WhatsApp
-    function handleContactPageSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('contactName').value.trim();
-      const phone = document.getElementById('contactPhone').value.trim();
-      const email = document.getElementById('contactEmail').value.trim() || '-';
-      const topic = document.getElementById('contactTopic').value;
-      const product = document.getElementById('contactProduct').value;
-      const message = document.getElementById('contactMessage').value.trim();
+    // ==========================================
+    // FORMULIR KOMPLAIN & LAYANAN PELANGGAN
+    // ==========================================
+    const SERVICE_PRODUCTS = [
+      {
+        id: 'luna-sling',
+        name: 'Nevora Luna Sling Bag',
+        category: 'Sling Bag',
+        price: 'Rp 175.000',
+        image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: 'terra-tote',
+        name: 'Nevora Terra Totebag',
+        category: 'Totebag',
+        price: 'Rp 195.000',
+        image: 'images/terra-tote.jpg'
+      },
+      {
+        id: 'atlas-backpack',
+        name: 'Nevora Atlas Backpack',
+        category: 'Backpack',
+        price: 'Rp 285.000',
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: 'vanya-shoulder',
+        name: 'Nevora Vanya Shoulder Bag',
+        category: 'Shoulder Bag',
+        price: 'Rp 210.000',
+        image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: 'sienna-wallet',
+        name: 'Nevora Sienna Wallet',
+        category: 'Wallet',
+        price: 'Rp 125.000',
+        image: 'images/sienna-wallet.jpg'
+      },
+      {
+        id: 'clara-handbag',
+        name: 'Nevora Clara Handbag',
+        category: 'Handbag',
+        price: 'Rp 235.000',
+        image: 'images/clara-handbag.jpg'
+      }
+    ];
 
-      const waText = 
-        `*PESAN HUBUNGI KAMI — NEVORA*\n` +
-        `─────────────────────────\n` +
-        `• *Nama Lengkap:* ${name}\n` +
-        `• *No. WhatsApp:* ${phone}\n` +
-        `• *Email:* ${email}\n` +
-        `• *Topik:* ${topic}\n` +
-        `• *Produk Terkait:* ${product}\n\n` +
-        `*ISI PESAN / PERTANYAAN:*\n${message}\n` +
-        `─────────────────────────\n` +
-        `Halo Admin Nevora, mohon bantuannya untuk pertanyaan di atas. Terima kasih!`;
+    const PART_DESCRIPTIONS = {
+      'Admin & Staf': '<strong class="text-brand-charcoal">Admin &amp; Staf Layanan:</strong> Kecepatan balas pesan WhatsApp, keramahan komunikasi, dan akurasi info produk.',
+      'Produk & Kualitas': '<strong class="text-brand-charcoal">Produk &amp; Kualitas Tas:</strong> Cacat jahitan, ritsleting/pengait bermasalah, salah kirim warna/model, atau kondisi material.',
+      'Pengiriman & Kemasan': '<strong class="text-brand-charcoal">Pengiriman &amp; Kemasan:</strong> Keamanan dust bag &amp; kardus pelindung, estimasi kurir, dan ketepatan waktu tiba.',
+      'Pembayaran & Garansi': '<strong class="text-brand-charcoal">Pembayaran &amp; Garansi:</strong> Konfirmasi pembayaran QRIS/transfer serta proses penukaran garansi 2×24 jam.'
+    };
 
-      const waUrl = `https://wa.me/6285641565175?text=${encodeURIComponent(waText)}`;
-      window.open(waUrl, '_blank');
+    let currentTopic = 'Komplain Produk';
+    let currentFilterCat = 'all';
+    let currentComplaintPart = 'Produk & Kualitas';
+    let selectedProductIds = new Set();
+    let uploadedProofName = '';
+
+    function renderServiceProducts() {
+      const grid = document.getElementById('serviceProductGrid');
+      if (!grid) return;
+
+      const filtered = currentFilterCat === 'all'
+        ? SERVICE_PRODUCTS
+        : SERVICE_PRODUCTS.filter(p => p.category === currentFilterCat);
+
+      grid.innerHTML = filtered.map(p => {
+        const isSelected = selectedProductIds.has(p.id);
+        return `
+          <button type="button" onclick="toggleServiceProduct('${p.id}')"
+                  class="w-full text-left p-3 rounded-2xl border ${isSelected ? 'border-brand-terracotta bg-brand-terracottaLight/30 ring-1 ring-brand-terracotta/40' : 'border-brand-sand bg-white hover:bg-brand-warmBeige/40'} flex items-center justify-between gap-3 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-brand-sand/60">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-brand-charcoal truncate">${p.name}</p>
+                <p class="text-[11px] font-medium text-brand-charcoalMuted">${p.price}</p>
+              </div>
+            </div>
+            <span class="w-5 h-5 rounded-md border ${isSelected ? 'bg-brand-terracotta border-brand-terracotta text-white' : 'bg-white border-brand-sand text-transparent'} flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      updateSelectedChipsUI();
+      if (window.lucide) window.lucide.createIcons();
     }
 
-    // ==========================================
-    // FORMULIR ULASAN PELANGGAN
-    // ==========================================
+    function updateSelectedChipsUI() {
+      const topCount = document.getElementById('selectedCountTop');
+      const bottomCount = document.getElementById('selectedCountBottom');
+      const chipsWrap = document.getElementById('selectedProductChips');
+      const count = selectedProductIds.size;
+
+      if (topCount) topCount.innerText = count;
+      if (bottomCount) bottomCount.innerText = count;
+      if (!chipsWrap) return;
+
+      if (count === 0) {
+        chipsWrap.innerHTML = '<span class="text-xs text-brand-charcoalLight italic">Belum ada produk dipilih</span>';
+        return;
+      }
+
+      const selectedList = SERVICE_PRODUCTS.filter(p => selectedProductIds.has(p.id));
+      chipsWrap.innerHTML = selectedList.map(p => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-terracotta bg-white text-brand-terracottaDark text-[11px] font-semibold shadow-xs">
+          <span>${p.name}</span>
+          <button type="button" onclick="toggleServiceProduct('${p.id}')" class="hover:text-red-600 font-bold leading-none" aria-label="Hapus ${p.name}">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    function toggleServiceProduct(productId) {
+      if (selectedProductIds.has(productId)) {
+        selectedProductIds.delete(productId);
+      } else {
+        selectedProductIds.add(productId);
+      }
+      renderServiceProducts();
+    }
+
+    function clearSelectedServiceProducts() {
+      selectedProductIds.clear();
+      renderServiceProducts();
+    }
+
+    function filterServiceProducts(cat) {
+      currentFilterCat = cat;
+      document.querySelectorAll('.svc-cat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.className = active
+          ? 'svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-charcoal text-white transition-all'
+          : 'svc-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-brand-charcoalMuted border border-brand-sand hover:bg-brand-warmBeige transition-all';
+      });
+      renderServiceProducts();
+    }
+
+    function selectServiceTopic(topic) {
+      currentTopic = topic;
+      document.querySelectorAll('.topic-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-topic') === topic;
+        btn.className = active
+          ? 'topic-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-brand-terracotta shadow-sm transition-all'
+          : 'topic-tab-btn py-2.5 px-3 rounded-xl text-xs font-semibold text-brand-charcoalMuted hover:text-brand-charcoal transition-all';
+      });
+
+      const stepHeading = document.getElementById('productStepHeading');
+      const aspectSec = document.getElementById('complaintAspectSection');
+      const reviewSec = document.getElementById('reviewRatingSection');
+      const proofBlock = document.getElementById('proofUploadBlock');
+      const submitLabel = document.getElementById('svcSubmitLabel');
+      const msgBox = document.getElementById('svcMessage');
+
+      if (topic === 'Komplain Produk') {
+        if (stepHeading) stepHeading.innerText = '1. Klik Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)';
+        aspectSec.classList.remove('hidden');
+        reviewSec.classList.add('hidden');
+        proofBlock.classList.remove('hidden');
+        if (submitLabel) submitLabel.innerText = 'Kirim Komplain Resmi';
+        if (msgBox) msgBox.placeholder = 'Tuliskan detail keluhan produk yang dipilih dan kronologinya...';
+      } else if (topic === 'Ulasan Produk') {
+        if (stepHeading) stepHeading.innerText = '1. Klik Produk yang Ingin Diulas (Bisa Pilih Lebih dari Satu)';
+        aspectSec.classList.add('hidden');
+        reviewSec.classList.remove('hidden');
+        if (submitLabel) submitLabel.innerText = 'Kirim & Tampilkan Ulasan';
+        if (msgBox) msgBox.placeholder = 'Ceritakan kualitas bahan, kerapian jahitan, warna, dan kenyamanan tas Nevora...';
+      } else if (topic === 'Tanya Produk') {
+        if (stepHeading) stepHeading.innerText = '1. Klik Produk yang Ingin Ditanyakan (Bisa Pilih Lebih dari Satu)';
+        aspectSec.classList.add('hidden');
+        reviewSec.classList.add('hidden');
+        if (submitLabel) submitLabel.innerText = 'Tanyakan via WhatsApp';
+        if (msgBox) msgBox.placeholder = 'Tuliskan pertanyaan Anda (misalnya ukuran laptop, stok warna, atau rekomendasi tas)...';
+      } else {
+        if (stepHeading) stepHeading.innerText = '1. Klik Produk Terkait Saran (Opsional)';
+        aspectSec.classList.remove('hidden');
+        reviewSec.classList.add('hidden');
+        proofBlock.classList.add('hidden');
+        if (submitLabel) submitLabel.innerText = 'Kirim Saran Layanan';
+        if (msgBox) msgBox.placeholder = 'Tuliskan saran atau masukan Anda untuk peningkatan layanan Nevora...';
+      }
+    }
+
+    function selectComplaintPart(part) {
+      currentComplaintPart = part;
+      document.querySelectorAll('.part-pill-btn').forEach(btn => {
+        const active = btn.getAttribute('data-part') === part;
+        btn.className = active
+          ? 'part-pill-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-terracottaLight/40 border-2 border-brand-terracotta text-brand-terracottaDark transition-all'
+          : 'part-pill-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-brand-sand text-brand-charcoalMuted hover:bg-brand-warmBeige transition-all';
+      });
+
+      const descEl = document.getElementById('complaintPartDescription');
+      if (descEl) descEl.innerHTML = PART_DESCRIPTIONS[part] || '';
+
+      const servDropdown = document.getElementById('serviceDropdownBlock');
+      const proofBlock = document.getElementById('proofUploadBlock');
+
+      if (part === 'Admin & Staf' || part === 'Pengiriman & Kemasan' || part === 'Pembayaran & Garansi') {
+        servDropdown.classList.remove('hidden');
+      } else {
+        servDropdown.classList.add('hidden');
+      }
+
+      if (currentTopic === 'Komplain Produk' && part === 'Produk & Kualitas') {
+        proofBlock.classList.remove('hidden');
+      } else if (currentTopic === 'Komplain Produk' && part !== 'Produk & Kualitas') {
+        proofBlock.classList.add('hidden');
+      }
+    }
+
+    // Star Rating Helpers
     const ratingDescriptions = {
       1: '1 / 5 — Perlu Perbaikan',
       2: '2 / 5 — Kurang Memuaskan',
@@ -926,8 +1024,7 @@
     function setReviewRating(stars) {
       document.getElementById('reviewRating').value = stars;
       document.getElementById('reviewRatingLabel').innerText = ratingDescriptions[stars] || `${stars} / 5`;
-      const btns = document.querySelectorAll('#starRatingButtons .star-btn');
-      btns.forEach((btn, idx) => {
+      document.querySelectorAll('#starRatingButtons .star-btn').forEach((btn, idx) => {
         if (idx < stars) {
           btn.classList.add('text-amber-400');
           btn.classList.remove('text-brand-sand');
@@ -949,8 +1046,8 @@
           return;
         }
         box.classList.remove('hidden');
-        list.innerHTML = reviews.slice(0, 5).map(r => `
-          <div class="p-3 rounded-xl bg-brand-creamSoft border border-brand-sand/70 text-xs space-y-1">
+        list.innerHTML = reviews.slice(0, 6).map(r => `
+          <div class="p-3.5 rounded-xl bg-brand-creamSoft border border-brand-sand/70 text-xs space-y-1">
             <div class="flex items-center justify-between">
               <span class="font-bold text-brand-charcoal">${r.name}${r.city ? ' · ' + r.city : ''}</span>
               <span class="text-amber-500 font-bold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
@@ -962,63 +1059,7 @@
       } catch (e) {}
     }
 
-    function handleReviewSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('reviewName').value.trim();
-      const city = document.getElementById('reviewCity').value.trim();
-      const product = document.getElementById('reviewProduct').value;
-      const rating = Number(document.getElementById('reviewRating').value) || 5;
-      const comment = document.getElementById('reviewComment').value.trim();
-
-      try {
-        const existing = JSON.parse(localStorage.getItem('nevora_user_reviews') || '[]');
-        existing.unshift({ name, city, product, rating, comment, date: new Date().toLocaleDateString('id-ID') });
-        localStorage.setItem('nevora_user_reviews', JSON.stringify(existing));
-      } catch (e) {}
-
-      renderSavedReviews();
-      document.getElementById('reviewForm').reset();
-      setReviewRating(5);
-
-      if (window.nevoraCart) {
-        window.nevoraCart.showToast('Terima kasih! Ulasan Anda berhasil dikirim.');
-      }
-    }
-
-    // ==========================================
-    // FORMULIR KRITIK, SARAN, & KOMPLAIN
-    // ==========================================
-    let uploadedProofName = '';
-
-    function toggleComplaintFields() {
-      const selected = document.querySelector('input[name="complaintType"]:checked').value;
-      const prodBlock = document.getElementById('productComplaintFields');
-      const servBlock = document.getElementById('serviceComplaintFields');
-      const proofInput = document.getElementById('compProofFile');
-
-      const cardKritik = document.getElementById('compTypeKritik');
-      const cardProduk = document.getElementById('compTypeProduk');
-      const cardPelayanan = document.getElementById('compTypePelayanan');
-
-      const activeCls = 'cursor-pointer p-4 rounded-2xl border-2 border-brand-terracotta bg-brand-terracottaLight/25 flex items-center gap-3 transition-all';
-      const idleCls = 'cursor-pointer p-4 rounded-2xl border border-brand-sand bg-brand-creamSoft hover:bg-brand-warmBeige/50 flex items-center gap-3 transition-all';
-
-      cardKritik.className = selected === 'Kritik & Saran' ? activeCls : idleCls;
-      cardProduk.className = selected === 'Komplain Produk' ? activeCls : idleCls;
-      cardPelayanan.className = selected === 'Komplain Pelayanan' ? activeCls : idleCls;
-
-      if (selected === 'Komplain Produk') {
-        prodBlock.classList.remove('hidden');
-        servBlock.classList.add('hidden');
-      } else if (selected === 'Komplain Pelayanan') {
-        servBlock.classList.remove('hidden');
-        prodBlock.classList.add('hidden');
-      } else {
-        prodBlock.classList.add('hidden');
-        servBlock.classList.add('hidden');
-      }
-    }
-
+    // Proof File Preview
     function previewComplaintProof(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1051,56 +1092,80 @@
       document.getElementById('compProofPreview').classList.add('hidden');
     }
 
-    function handleComplaintSubmit(event) {
+    function handleServiceCenterSubmit(event) {
       event.preventDefault();
-      const name = document.getElementById('compName').value.trim();
-      const phone = document.getElementById('compPhone').value.trim();
-      const orderId = document.getElementById('compOrderId').value.trim() || '-';
-      const type = document.querySelector('input[name="complaintType"]:checked').value;
-      const message = document.getElementById('compMessage').value.trim();
+      const name = document.getElementById('svcName').value.trim();
+      const phone = document.getElementById('svcPhone').value.trim();
+      const ref = document.getElementById('svcRef').value.trim() || '-';
+      const message = document.getElementById('svcMessage').value.trim();
+      const selectedNames = SERVICE_PRODUCTS.filter(p => selectedProductIds.has(p.id)).map(p => p.name);
 
-      if (type === 'Komplain Produk' && !uploadedProofName) {
-        alert('Mohon unggah bukti foto/video produk terlebih dahulu untuk memproses komplain produk.');
+      if ((currentTopic === 'Komplain Produk' || currentTopic === 'Ulasan Produk') && selectedNames.length === 0) {
+        alert('Silakan pilih minimal 1 produk pada daftar produk di atas terlebih dahulu.');
         return;
       }
 
-      let detailSection = '';
-      if (type === 'Komplain Produk') {
-        const prod = document.getElementById('compProductSelect').value;
-        const issue = document.getElementById('compProductIssue').value;
-        detailSection =
-          `• *Produk Dikomplain:* ${prod}\n` +
-          `• *Kendala Produk:* ${issue}\n` +
-          `• *Bukti Terlampir:* ${uploadedProofName} (akan dikirim di chat)\n`;
-      } else if (type === 'Komplain Pelayanan') {
-        const serv = document.getElementById('compServiceCategory').value;
-        detailSection = `• *Aspek Pelayanan:* ${serv}\n`;
+      if (currentTopic === 'Komplain Produk' && currentComplaintPart === 'Produk & Kualitas' && !uploadedProofName) {
+        alert('Mohon lampirkan bukti foto/video produk terlebih dahulu untuk memproses komplain produk.');
+        return;
+      }
+
+      // If Ulasan Produk: save and display immediately
+      if (currentTopic === 'Ulasan Produk') {
+        const rating = Number(document.getElementById('reviewRating').value) || 5;
+        const prodText = selectedNames.join(', ');
+        try {
+          const existing = JSON.parse(localStorage.getItem('nevora_user_reviews') || '[]');
+          existing.unshift({ name, city: ref !== '-' ? ref : '', product: prodText, rating, comment: message, date: new Date().toLocaleDateString('id-ID') });
+          localStorage.setItem('nevora_user_reviews', JSON.stringify(existing));
+        } catch (e) {}
+
+        renderSavedReviews();
+        document.getElementById('svcMessage').value = '';
+        if (window.nevoraCart) {
+          window.nevoraCart.showToast('Terima kasih! Ulasan produk Anda berhasil disimpan.');
+        }
+        return;
+      }
+
+      // Generate ticket number & open WhatsApp for Komplain / Tanya Produk / Saran
+      const ticketId = 'NV-TKT-' + Math.floor(1000 + Math.random() * 9000);
+      const productsStr = selectedNames.length > 0 ? selectedNames.join(', ') : 'Umum / Semua Koleksi';
+      let extraLines = '';
+
+      if (currentTopic === 'Komplain Produk' || currentTopic === 'Saran Layanan') {
+        extraLines += `• *Bagian Terkait:* ${currentComplaintPart}\n`;
+        if (!document.getElementById('serviceDropdownBlock').classList.contains('hidden')) {
+          extraLines += `• *Detail Pelayanan:* ${document.getElementById('compServiceCategory').value}\n`;
+        }
+        if (uploadedProofName) {
+          extraLines += `• *Bukti Terlampir:* ${uploadedProofName} (dikirim setelah pesan ini)\n`;
+        }
       }
 
       const waText =
-        `*${type.toUpperCase()} — NEVORA*\n` +
+        `*${currentTopic.toUpperCase()} — NEVORA (#${ticketId})*\n` +
         `─────────────────────────\n` +
         `• *Nama:* ${name}\n` +
         `• *No. WhatsApp:* ${phone}\n` +
-        `• *ID Pesanan:* ${orderId}\n` +
-        detailSection +
-        `\n*DETAIL LAPORAN:*\n${message}\n` +
+        `• *ID Pesanan / Kota:* ${ref}\n` +
+        `• *Produk Terkait:* ${productsStr}\n` +
+        extraLines +
+        `\n*KETERANGAN:*\n${message}\n` +
         `─────────────────────────\n` +
-        (type === 'Komplain Produk'
-          ? `Halo Admin Nevora, mohon tindak lanjut komplain produk di atas. Foto/video bukti saya kirimkan setelah pesan ini.`
-          : `Halo Admin Nevora, mohon perhatiannya atas masukan/laporan di atas. Terima kasih.`);
+        `Halo Admin Nevora, mohon bantuannya untuk tiket #${ticketId}. Terima kasih!`;
 
-      const statusEl = document.getElementById('compStatusNotice');
+      const statusEl = document.getElementById('svcStatusNotice');
       if (statusEl) {
-        statusEl.innerText = 'Laporan berhasil disiapkan & membuka WhatsApp Customer Care Nevora...';
+        statusEl.innerText = `Tiket resmi #${ticketId} tercatat & membuka WhatsApp Customer Care Nevora...`;
         statusEl.classList.add('text-emerald-700', 'font-semibold');
       }
 
-      const waUrl = `https://wa.me/6285641565175?text=${encodeURIComponent(waText)}`;
-      window.open(waUrl, '_blank');
+      window.open(`https://wa.me/6285641565175?text=${encodeURIComponent(waText)}`, '_blank');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      renderServiceProducts();
       renderSavedReviews();
     });
   </script>
