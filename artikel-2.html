@@ -69,8 +69,8 @@
         
         <!-- Brand Title & Tagline / Logo -->
         <a href="index.html" class="flex items-center gap-3 group">
-          <img src="logo.png" alt="Nevora" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');">
-          <div id="logoTextFallback" class="flex flex-col">
+          <img src="logo.png" alt="Nevora" class="h-11 sm:h-12 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+          <div id="logoTextFallback" class="hidden flex flex-col">
             <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand-charcoal group-hover:text-brand-terracotta transition-colors">
               Nevora
             </span>
@@ -108,8 +108,11 @@
     <div id="mobileMenu" class="fixed inset-0 z-50 bg-brand-charcoal/50 backdrop-blur-sm hidden md:hidden transition-opacity">
       <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-brand-cream p-6 shadow-2xl flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between pb-6 border-b border-brand-sand">
-            <span class="font-serif text-xl font-bold text-brand-charcoal">Nevora</span>
+          <div class="flex items-center justify-between pb-5 border-b border-brand-sand">
+            <a href="index.html" class="flex items-center gap-2.5">
+              <img src="logo.png" alt="Nevora" class="h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+              <span class="hidden font-serif text-xl font-bold text-brand-charcoal">Nevora</span>
+            </a>
             <button id="closeMobileMenuBtn" aria-label="Tutup Menu" class="p-2 text-brand-charcoal hover:text-brand-terracotta">
               <i data-lucide="x" class="w-6 h-6"></i>
             </button>

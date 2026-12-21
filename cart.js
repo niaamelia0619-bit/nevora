@@ -222,9 +222,7 @@ class NevoraCart {
         <!-- Drawer Header -->
         <div class="px-5 py-4 border-b border-brand-sand flex items-center justify-between bg-white">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-full bg-brand-warmBeige flex items-center justify-center text-brand-terracotta">
-              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-            </div>
+            <img src="logo.png" alt="Nevora" class="h-8 w-auto object-contain" onerror="this.style.display='none';">
             <div>
               <h3 class="font-serif text-base font-bold text-brand-charcoal leading-tight">Keranjang</h3>
               <p id="drawerItemCount" class="text-[11px] text-brand-charcoalLight">0 barang</p>
